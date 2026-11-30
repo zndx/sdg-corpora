@@ -87,7 +87,7 @@ Individual: hw:SP5
 Individual: hw:LGA4710
     Types: hw:ProcessorSocket
     Annotations: rdfs:label "LGA 4710"@en
-    Facts: hw:supportsMemoryKind hw:DDR5-RDIMM
+    Facts: hw:supportsMemoryKind hw:DDR5-RDIMM, hw:supportsMemoryKind hw:DDR5-LRDIMM
 Individual: hw:EPYC9004
     Types: hw:ProcessorClass
     Annotations: rdfs:label "AMD EPYC 9004"@en

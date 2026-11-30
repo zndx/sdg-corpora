@@ -6,19 +6,28 @@
    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
 >
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#CommonSP5CoreConfiguration">
-    <owl:equivalentClass rdf:nodeID="N6a0185f9daa3409497350a7e6dc1d41b"/>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-96">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">96</hw:coreCount>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N634e9b473d2c4d898d25ec97f096cb67">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="Nbde35d1cda1a4f5592919623ca7545a6"/>
+    <owl:hasValue rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9004"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N96b7e2bf8896455ab6d01373360782ed">
+    <rdf:first rdf:nodeID="N51196c664f15467dad4c85c3c6c71a05"/>
+    <rdf:rest rdf:nodeID="N1df3c105d36b47689cb7f4ed53616b8f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nab09dd7a4acb4ab0bffd0bf813d9f8a7">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N2dae4b4a8417460b85f93a8c7d25dcf0"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N8e8cdada68bc44da9cfe9f7bd4605d18">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:nodeID="N096a1ca3902843759655beb8c83eaca4"/>
-    <owl:someValuesFrom rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9004"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nf21d7019139c4c1c9172acde84e73037">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:nodeID="Nb142e6db030a47d48901e4d24e136553"/>
-    <owl:someValuesFrom rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9004"/>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-24">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</hw:coreCount>
   </rdf:Description>
   <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#EPYC9004">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -36,25 +45,10 @@
     <hw:supportsModule rdf:resource="https://signals.zndx.org/sdg/hardware#module-96gb"/>
     <hw:supportsModule rdf:resource="https://signals.zndx.org/sdg/hardware#module-128gb"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N70ad4b78328b4e409230323ed87abe5d">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:nodeID="Nd168bb29346641c1842870870146abe2"/>
-    <owl:hasValue rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9005"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N12d53f21455041cd86d94a39863fca10">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="N5cd16612192b4f2e980ef3b52f85e762"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-32">
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-128">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</hw:coreCount>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N1995ae62c7b24ce28be8d1714933baa3">
-    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsModule"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N245884af527349b88692a8082a01448c">
-    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsModule"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">128</hw:coreCount>
   </rdf:Description>
   <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#Xeon6">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -76,28 +70,10 @@
     <hw:supportsModule rdf:resource="https://signals.zndx.org/sdg/hardware#module-96gb"/>
     <hw:supportsModule rdf:resource="https://signals.zndx.org/sdg/hardware#module-128gb"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Naf847682ce45435cbc8a322167ff87a7">
-    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#supportsMemoryKind"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
   <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#supportsCore">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:domain rdf:resource="https://signals.zndx.org/sdg/hardware#ProcessorClass"/>
     <rdfs:range rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N3e5c74a9983b43b09ee8e80216a556a8">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:nodeID="Nfd68a345bf754a49b67377a9c7ab6115"/>
-    <owl:someValuesFrom rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9005"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#CoreConfiguration">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">core configuration</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N8b8cd58edf1d42978bb10f53be59c5cd">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:nodeID="Nccddcde7f6374bb1b47a5e3133dd9204"/>
-    <owl:someValuesFrom rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9005"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#SP5">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -106,21 +82,15 @@
     <hw:supportsMemoryKind rdf:resource="https://signals.zndx.org/sdg/hardware#DDR5-RDIMM"/>
     <hw:supportsMemoryKind rdf:resource="https://signals.zndx.org/sdg/hardware#DDR5-LRDIMM"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#LGA4710">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#ProcessorSocket"/>
-    <rdfs:label xml:lang="en">LGA 4710</rdfs:label>
-    <hw:supportsMemoryKind rdf:resource="https://signals.zndx.org/sdg/hardware#DDR5-RDIMM"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#DDR5-RDIMM">
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#DDR5-LRDIMM">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#MemoryKind"/>
-    <rdfs:label xml:lang="en">DDR5 RDIMM</rdfs:label>
+    <rdfs:label xml:lang="en">DDR5 LRDIMM</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-48">
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-8">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">48</hw:coreCount>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</hw:coreCount>
   </rdf:Description>
   <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#EPYC9005">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -144,73 +114,86 @@
     <hw:supportsModule rdf:resource="https://signals.zndx.org/sdg/hardware#module-64gb"/>
     <hw:supportsModule rdf:resource="https://signals.zndx.org/sdg/hardware#module-128gb"/>
   </rdf:Description>
+  <rdf:Description rdf:nodeID="N7c3de7fb6c6d40c5b987404a5ea4f116">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="N91970d79d33b45faaeca726b890dc548"/>
+    <owl:hasValue rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9005"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd7cc65368e28474cada83444fd60fce8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="Nd3d75f65f1cb45a49d0802b0506aa765"/>
+    <owl:hasValue rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9005"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-144">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">144</hw:coreCount>
+  </rdf:Description>
   <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-16">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
     <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</hw:coreCount>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#module-96gb">
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-80">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</hw:coreCount>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N000ee30804ff42afaec9ee113e07f18d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="N3083529871554d2a81cf0ebb9b27ab5e"/>
+    <owl:someValuesFrom rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9005"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#LGA4710">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#ProcessorSocket"/>
+    <rdfs:label xml:lang="en">LGA 4710</rdfs:label>
+    <hw:supportsMemoryKind rdf:resource="https://signals.zndx.org/sdg/hardware#DDR5-RDIMM"/>
+    <hw:supportsMemoryKind rdf:resource="https://signals.zndx.org/sdg/hardware#DDR5-LRDIMM"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#ProcessorClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">processor class</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#module-16gb">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
-    <hw:capacityGb rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">96</hw:capacityGb>
+    <hw:capacityGb rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</hw:capacityGb>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-160">
+  <rdf:Description rdf:nodeID="N1ea2c765b809446fa1d2c9bd5ba0d812">
+    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsCore"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-64">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">160</hw:coreCount>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</hw:coreCount>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nccddcde7f6374bb1b47a5e3133dd9204">
-    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsModule"/>
+  <rdf:Description rdf:nodeID="N99a5e1c57af340ccb3cb427614c9cce9">
+    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#hasSocket"/>
+    <rdf:rest rdf:nodeID="N672d292947ea4b2788e72cb210c1bc3b"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="N03dbe074ec9342368af977daff484f89">
-    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#supportsCore"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#CoreConfiguration">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">core configuration</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-128">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">128</hw:coreCount>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#supportsMemoryKind">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://signals.zndx.org/sdg/hardware#ProcessorSocket"/>
+    <rdfs:range rdf:resource="https://signals.zndx.org/sdg/hardware#MemoryKind"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-8">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</hw:coreCount>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#capacityGb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-36">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
     <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">36</hw:coreCount>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-84">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">84</hw:coreCount>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N4d15a0b2182848b293759f6f56fa961a">
-    <rdf:first rdf:nodeID="Nae238c29b7664a4baf7721d388987588"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N58526755d0a14eaa8a78925cea4db87b">
-    <rdf:first rdf:nodeID="N8b8cd58edf1d42978bb10f53be59c5cd"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N89050e34365849e481b88e4deb077e9c">
-    <rdf:first rdf:nodeID="N3e5c74a9983b43b09ee8e80216a556a8"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nae238c29b7664a4baf7721d388987588">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:nodeID="N1995ae62c7b24ce28be8d1714933baa3"/>
-    <owl:hasValue rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9005"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N55ae64613c884df8a047a4a1ab5d9c22">
-    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#hasProcessorClass"/>
-    <rdf:rest rdf:nodeID="N03dbe074ec9342368af977daff484f89"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-72">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">72</hw:coreCount>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00000995">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Material Artifact</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#Server">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -218,223 +201,241 @@
     <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000995"/>
     <skos:broader rdf:resource="https://signals.zndx.org/sdg#MFG_STRUCTURE"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd4dc8995165344ad9c162910a9a8d11e">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:nodeID="N4c1e01aca17c436fa4e337e8dc37ab59"/>
-    <owl:hasValue rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9004"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
-    <rdfs:label xml:lang="en">SDG hardware socket module</rdfs:label>
-    <rdfs:seeAlso rdf:resource="https://signals.zndx.org/sdg"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#ProcessorSocket">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">processor socket</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#ProcessorClass">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">processor class</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N1c1b161a79f6450481c0fa81d948f9b9">
-    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#supportsModule"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nad5ee44df14048d68022c63a01085979">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Nd52691b850f049a3b2800b126dac7e3f"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#supportsModule">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://signals.zndx.org/sdg/hardware#ProcessorClass"/>
-    <rdfs:range rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd52691b850f049a3b2800b126dac7e3f">
+  <rdf:Description rdf:nodeID="Nb000e528728640bda09584d00257148c">
     <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
-    <rdf:rest rdf:nodeID="N849d1079cef043d8b70df4f002d59f3f"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-24">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</hw:coreCount>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-80">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</hw:coreCount>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-144">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">144</hw:coreCount>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-96">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">96</hw:coreCount>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N9a3adec8b01d441f9811524234654141">
-    <rdf:first rdf:nodeID="N8e8cdada68bc44da9cfe9f7bd4605d18"/>
-    <rdf:rest rdf:nodeID="N89050e34365849e481b88e4deb077e9c"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb97b10c0fafb4f8cbae1b79dd43e68cd">
-    <rdf:first rdf:nodeID="Nd4dc8995165344ad9c162910a9a8d11e"/>
-    <rdf:rest rdf:nodeID="N47793214ac1a470aa914d3f2d5e72497"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ncd7bff27273b4afc846805f74e3bd438">
-    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#hasSocket"/>
-    <rdf:rest rdf:nodeID="Naf847682ce45435cbc8a322167ff87a7"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#module-16gb">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
-    <hw:capacityGb rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</hw:capacityGb>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#module-128gb">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
-    <hw:capacityGb rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">128</hw:capacityGb>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#DDR5-LRDIMM">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#MemoryKind"/>
-    <rdfs:label xml:lang="en">DDR5 LRDIMM</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N4c1e01aca17c436fa4e337e8dc37ab59">
-    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsCore"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#systemSupportsModule">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <owl:propertyChainAxiom rdf:nodeID="Ne558ae1c11c0407d9ca1dc35ebbfba97"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne558ae1c11c0407d9ca1dc35ebbfba97">
-    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#hasProcessorClass"/>
-    <rdf:rest rdf:nodeID="N1c1b161a79f6450481c0fa81d948f9b9"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N6a0185f9daa3409497350a7e6dc1d41b">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Ne63b2f7d29d7415bafc125ac219b4ba4"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne63b2f7d29d7415bafc125ac219b4ba4">
-    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <rdf:rest rdf:nodeID="Nb97b10c0fafb4f8cbae1b79dd43e68cd"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N47793214ac1a470aa914d3f2d5e72497">
-    <rdf:first rdf:nodeID="N70ad4b78328b4e409230323ed87abe5d"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#ModuleCapacity">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">supported DIMM capacity</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-64">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</hw:coreCount>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Ne7225ec689b040bd9384b6dfb831406d">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:nodeID="N245884af527349b88692a8082a01448c"/>
-    <owl:hasValue rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9004"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nfd9d29701cd54402802c77e945ebdcd0">
-    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
-    <rdf:rest rdf:nodeID="N3677c3b68e4f44a497eaaef821c68576"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="Nb142e6db030a47d48901e4d24e136553">
-    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsModule"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-112">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">112</hw:coreCount>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#MemoryKind">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">memory kind</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-192">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">192</hw:coreCount>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N5cd16612192b4f2e980ef3b52f85e762">
-    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
-    <rdf:rest rdf:nodeID="N9a3adec8b01d441f9811524234654141"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#CommonSP5ModuleCapacity">
-    <owl:equivalentClass rdf:nodeID="Nad5ee44df14048d68022c63a01085979"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:rest rdf:nodeID="Nd2bb9b0517d64680a798d819d5e13ec5"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#hasProcessorClass">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:domain rdf:resource="https://signals.zndx.org/sdg/hardware#Server"/>
     <rdfs:range rdf:resource="https://signals.zndx.org/sdg/hardware#ProcessorClass"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00000995">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">Material Artifact</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+  <rdf:Description rdf:nodeID="Nfbc689e17e4948398f502ca83a47ffb0">
+    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#hasProcessorClass"/>
+    <rdf:rest rdf:nodeID="N45f6ee7719114550bfa36b0bd16d87f1"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#module-64gb">
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#supportsModule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://signals.zndx.org/sdg/hardware#ProcessorClass"/>
+    <rdfs:range rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#ModuleCapacity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">supported DIMM capacity</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#DDR5-RDIMM">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
-    <hw:capacityGb rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</hw:capacityGb>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#MemoryKind"/>
+    <rdfs:label xml:lang="en">DDR5 RDIMM</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#supportsMemoryKind">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://signals.zndx.org/sdg/hardware#ProcessorSocket"/>
-    <rdfs:range rdf:resource="https://signals.zndx.org/sdg/hardware#MemoryKind"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#hasSocket">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://signals.zndx.org/sdg/hardware#Server"/>
-    <rdfs:range rdf:resource="https://signals.zndx.org/sdg/hardware#ProcessorSocket"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N3677c3b68e4f44a497eaaef821c68576">
-    <rdf:first rdf:nodeID="Nf21d7019139c4c1c9172acde84e73037"/>
-    <rdf:rest rdf:nodeID="N58526755d0a14eaa8a78925cea4db87b"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#coreCount">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N849d1079cef043d8b70df4f002d59f3f">
-    <rdf:first rdf:nodeID="Ne7225ec689b040bd9384b6dfb831406d"/>
-    <rdf:rest rdf:nodeID="N4d15a0b2182848b293759f6f56fa961a"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000040">
+  <rdf:Description rdf:nodeID="N55875a17c74545d09a770d8240b43153">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="en">material entity</rdfs:label>
+    <owl:intersectionOf rdf:nodeID="Nb000e528728640bda09584d00257148c"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#systemSupportsMemoryKind">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <owl:propertyChainAxiom rdf:nodeID="Ncd7bff27273b4afc846805f74e3bd438"/>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-192">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">192</hw:coreCount>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#systemSupportsCore">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <owl:propertyChainAxiom rdf:nodeID="N55ae64613c884df8a047a4a1ab5d9c22"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N096a1ca3902843759655beb8c83eaca4">
-    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsCore"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="N1411206f9ec34eea9f93b765f42ced37">
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#ProcessorSocket">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="Nfd9d29701cd54402802c77e945ebdcd0"/>
+    <rdfs:label xml:lang="en">processor socket</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nfd68a345bf754a49b67377a9c7ab6115">
-    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsCore"/>
+  <rdf:Description rdf:nodeID="Nc9cf1f67d91943a5a65da74024a2b8a1">
+    <rdf:first rdf:nodeID="N000ee30804ff42afaec9ee113e07f18d"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4a786fe7de3940ed84929e283f740fd8">
+    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <rdf:rest rdf:nodeID="N7a6c0c38f7914084aac504aa2a794c4f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2a76112d75574d24bed8c3746ac95e48">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="N1ea2c765b809446fa1d2c9bd5ba0d812"/>
+    <owl:someValuesFrom rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9004"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N920765b4e0b64c20b4c1e490ece0874f">
+    <rdf:first rdf:nodeID="N634e9b473d2c4d898d25ec97f096cb67"/>
+    <rdf:rest rdf:nodeID="N0545061a78df428a9ad76457fdfab314"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#module-32gb">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
     <hw:capacityGb rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</hw:capacityGb>
   </rdf:Description>
-  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#capacityGb">
+  <rdf:Description rdf:nodeID="N5d0aea5c00f34881b227ce0b3dc09486">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N4a786fe7de3940ed84929e283f740fd8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3ffb201b435241feaed8f87c90c0efa3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="Nbc1bb4125c2a4017b3ad4dc2d175f580"/>
+    <owl:someValuesFrom rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9005"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7a6c0c38f7914084aac504aa2a794c4f">
+    <rdf:first rdf:nodeID="N2a76112d75574d24bed8c3746ac95e48"/>
+    <rdf:rest rdf:nodeID="Nc9cf1f67d91943a5a65da74024a2b8a1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-84">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">84</hw:coreCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#hasSocket">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://signals.zndx.org/sdg/hardware#Server"/>
+    <rdfs:range rdf:resource="https://signals.zndx.org/sdg/hardware#ProcessorSocket"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#module-64gb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
+    <hw:capacityGb rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</hw:capacityGb>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#MemoryKind">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">memory kind</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#coreCount">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="Nd168bb29346641c1842870870146abe2">
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-112">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">112</hw:coreCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-160">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">160</hw:coreCount>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne1c2dbd4c7f248a98a6e144a7c13e62c">
+    <rdf:first rdf:nodeID="N3ffb201b435241feaed8f87c90c0efa3"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#module-96gb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
+    <hw:capacityGb rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">96</hw:capacityGb>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N51196c664f15467dad4c85c3c6c71a05">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="N0d12be88aa20428fb736c53ab1b34e05"/>
+    <owl:hasValue rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9004"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4bd48ca3d27d444f8f0ed31ab77c679a">
+    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#hasProcessorClass"/>
+    <rdf:rest rdf:nodeID="N874cedd252c94e4081980e14ad374435"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-32">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</hw:coreCount>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1df3c105d36b47689cb7f4ed53616b8f">
+    <rdf:first rdf:nodeID="N7c3de7fb6c6d40c5b987404a5ea4f116"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0545061a78df428a9ad76457fdfab314">
+    <rdf:first rdf:nodeID="Nd7cc65368e28474cada83444fd60fce8"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#CommonSP5ModuleCapacity">
+    <owl:equivalentClass rdf:nodeID="N71977faf1acc42ba8acdbb7edbcebcf8"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-72">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">72</hw:coreCount>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N71977faf1acc42ba8acdbb7edbcebcf8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N61a6f86c5ebf40c4bef9055b2558d0c4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000040">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">material entity</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#core-48">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <hw:coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">48</hw:coreCount>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#module-128gb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
+    <hw:capacityGb rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">128</hw:capacityGb>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc501c9f81b744ee0b4606501867d488e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="N4e2ebe9e169c4ffaaa0cb8357ef6cc95"/>
+    <owl:someValuesFrom rdf:resource="https://signals.zndx.org/sdg/hardware#EPYC9004"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4e2ebe9e169c4ffaaa0cb8357ef6cc95">
+    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3083529871554d2a81cf0ebb9b27ab5e">
     <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsCore"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbde35d1cda1a4f5592919623ca7545a6">
+    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#systemSupportsCore">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:propertyChainAxiom rdf:nodeID="Nfbc689e17e4948398f502ca83a47ffb0"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="en">SDG hardware socket module</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://signals.zndx.org/sdg"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#CommonSP5CoreConfiguration">
+    <owl:equivalentClass rdf:nodeID="Nab09dd7a4acb4ab0bffd0bf813d9f8a7"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N61a6f86c5ebf40c4bef9055b2558d0c4">
+    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#ModuleCapacity"/>
+    <rdf:rest rdf:nodeID="N920765b4e0b64c20b4c1e490ece0874f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#systemSupportsMemoryKind">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:propertyChainAxiom rdf:nodeID="N99a5e1c57af340ccb3cb427614c9cce9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://signals.zndx.org/sdg/hardware#systemSupportsModule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:propertyChainAxiom rdf:nodeID="N4bd48ca3d27d444f8f0ed31ab77c679a"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N874cedd252c94e4081980e14ad374435">
+    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#supportsModule"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd2bb9b0517d64680a798d819d5e13ec5">
+    <rdf:first rdf:nodeID="Nc501c9f81b744ee0b4606501867d488e"/>
+    <rdf:rest rdf:nodeID="Ne1c2dbd4c7f248a98a6e144a7c13e62c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N91970d79d33b45faaeca726b890dc548">
+    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsCore"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0d12be88aa20428fb736c53ab1b34e05">
+    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsCore"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd3d75f65f1cb45a49d0802b0506aa765">
+    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N672d292947ea4b2788e72cb210c1bc3b">
+    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#supportsMemoryKind"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2dae4b4a8417460b85f93a8c7d25dcf0">
+    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#CoreConfiguration"/>
+    <rdf:rest rdf:nodeID="N96b7e2bf8896455ab6d01373360782ed"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbc1bb4125c2a4017b3ad4dc2d175f580">
+    <owl:inverseOf rdf:resource="https://signals.zndx.org/sdg/hardware#supportsModule"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N45f6ee7719114550bfa36b0bd16d87f1">
+    <rdf:first rdf:resource="https://signals.zndx.org/sdg/hardware#supportsCore"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
 </rdf:RDF>
