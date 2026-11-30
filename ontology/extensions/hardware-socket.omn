@@ -1,0 +1,321 @@
+# Hardware socket module.
+#
+# Authored Manchester, same as ontology/column_kinds.omn. The realized
+# RDF/XML twin is hardware-socket.owl. Turtle stays the CCO import and
+# the SKOS vocabulary; it is not the format for these class axioms.
+#
+# A processor class bears the core counts and module sizes witnessed on
+# a Colfax configuration menu. A server with that class and socket
+# inherits them by a property chain. Nothing here is an installed DIMM
+# or an installed core count. 96 GB is on the Genoa and Xeon menus and
+# not on the Turin menu, so it is not a common SP5 module.
+
+Prefix: owl: <http://www.w3.org/2002/07/owl#>
+Prefix: rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+Prefix: rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+Prefix: xsd: <http://www.w3.org/2001/XMLSchema#>
+Prefix: skos: <http://www.w3.org/2004/02/skos/core#>
+Prefix: dcterms: <http://purl.org/dc/terms/>
+Prefix: bfo: <http://purl.obolibrary.org/obo/BFO_>
+Prefix: cco: <https://www.commoncoreontologies.org/>
+Prefix: sdg: <https://signals.zndx.org/sdg#>
+Prefix: hw: <https://signals.zndx.org/sdg/hardware#>
+
+Ontology: <https://signals.zndx.org/sdg/hardware>
+    Annotations: rdfs:label "SDG hardware socket module"@en
+    Annotations: rdfs:seeAlso <https://signals.zndx.org/sdg>
+
+Class: bfo:0000040
+    Annotations: rdfs:label "material entity"@en
+Class: cco:ont00000995
+    Annotations: rdfs:label "Material Artifact"@en
+    SubClassOf: bfo:0000040
+
+Class: hw:Server
+    Annotations: rdfs:label "server"@en, skos:broader sdg:MFG_STRUCTURE
+    SubClassOf: cco:ont00000995
+Class: hw:ProcessorClass
+    Annotations: rdfs:label "processor class"@en
+Class: hw:ProcessorSocket
+    Annotations: rdfs:label "processor socket"@en
+Class: hw:MemoryKind
+    Annotations: rdfs:label "memory kind"@en
+Class: hw:ModuleCapacity
+    Annotations: rdfs:label "supported DIMM capacity"@en
+Class: hw:CoreConfiguration
+    Annotations: rdfs:label "core configuration"@en
+
+ObjectProperty: hw:hasProcessorClass
+    Domain: hw:Server
+    Range: hw:ProcessorClass
+ObjectProperty: hw:hasSocket
+    Domain: hw:Server
+    Range: hw:ProcessorSocket
+ObjectProperty: hw:supportsCore
+    Domain: hw:ProcessorClass
+    Range: hw:CoreConfiguration
+ObjectProperty: hw:supportsModule
+    Domain: hw:ProcessorClass
+    Range: hw:ModuleCapacity
+ObjectProperty: hw:supportsMemoryKind
+    Domain: hw:ProcessorSocket
+    Range: hw:MemoryKind
+ObjectProperty: hw:systemSupportsCore
+    SubPropertyChain: hw:hasProcessorClass o hw:supportsCore
+ObjectProperty: hw:systemSupportsModule
+    SubPropertyChain: hw:hasProcessorClass o hw:supportsModule
+ObjectProperty: hw:systemSupportsMemoryKind
+    SubPropertyChain: hw:hasSocket o hw:supportsMemoryKind
+DataProperty: hw:coreCount
+    Range: xsd:integer
+DataProperty: hw:capacityGb
+    Range: xsd:integer
+
+Class: hw:CommonSP5CoreConfiguration
+    EquivalentTo: hw:CoreConfiguration
+        and (inverse (hw:supportsCore) value hw:EPYC9004)
+        and (inverse (hw:supportsCore) value hw:EPYC9005)
+Class: hw:CommonSP5ModuleCapacity
+    EquivalentTo: hw:ModuleCapacity
+        and (inverse (hw:supportsModule) value hw:EPYC9004)
+        and (inverse (hw:supportsModule) value hw:EPYC9005)
+
+Individual: hw:SP5
+    Types: hw:ProcessorSocket
+    Annotations: rdfs:label "SP5"@en
+    Facts: hw:supportsMemoryKind hw:DDR5-RDIMM, hw:supportsMemoryKind hw:DDR5-LRDIMM
+Individual: hw:LGA4710
+    Types: hw:ProcessorSocket
+    Annotations: rdfs:label "LGA 4710"@en
+    Facts: hw:supportsMemoryKind hw:DDR5-RDIMM
+Individual: hw:EPYC9004
+    Types: hw:ProcessorClass
+    Annotations: rdfs:label "AMD EPYC 9004"@en
+Individual: hw:EPYC9005
+    Types: hw:ProcessorClass
+    Annotations: rdfs:label "AMD EPYC 9005"@en
+Individual: hw:Xeon6
+    Types: hw:ProcessorClass
+    Annotations: rdfs:label "Intel Xeon 6"@en
+Individual: hw:DDR5-RDIMM
+    Types: hw:MemoryKind
+    Annotations: rdfs:label "DDR5 RDIMM"@en
+Individual: hw:DDR5-LRDIMM
+    Types: hw:MemoryKind
+    Annotations: rdfs:label "DDR5 LRDIMM"@en
+
+Individual: hw:core-16
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 16
+Individual: hw:EPYC9004
+    Facts: hw:supportsCore hw:core-16
+Individual: hw:core-24
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 24
+Individual: hw:EPYC9004
+    Facts: hw:supportsCore hw:core-24
+Individual: hw:core-32
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 32
+Individual: hw:EPYC9004
+    Facts: hw:supportsCore hw:core-32
+Individual: hw:core-48
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 48
+Individual: hw:EPYC9004
+    Facts: hw:supportsCore hw:core-48
+Individual: hw:core-64
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 64
+Individual: hw:EPYC9004
+    Facts: hw:supportsCore hw:core-64
+Individual: hw:core-84
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 84
+Individual: hw:EPYC9004
+    Facts: hw:supportsCore hw:core-84
+Individual: hw:module-16gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 16
+Individual: hw:EPYC9004
+    Facts: hw:supportsModule hw:module-16gb
+Individual: hw:module-32gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 32
+Individual: hw:EPYC9004
+    Facts: hw:supportsModule hw:module-32gb
+Individual: hw:module-64gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 64
+Individual: hw:EPYC9004
+    Facts: hw:supportsModule hw:module-64gb
+Individual: hw:module-96gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 96
+Individual: hw:EPYC9004
+    Facts: hw:supportsModule hw:module-96gb
+Individual: hw:module-128gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 128
+Individual: hw:EPYC9004
+    Facts: hw:supportsModule hw:module-128gb
+Individual: hw:core-8
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 8
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-8
+Individual: hw:core-16
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 16
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-16
+Individual: hw:core-24
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 24
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-24
+Individual: hw:core-32
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 32
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-32
+Individual: hw:core-36
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 36
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-36
+Individual: hw:core-48
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 48
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-48
+Individual: hw:core-64
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 64
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-64
+Individual: hw:core-72
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 72
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-72
+Individual: hw:core-96
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 96
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-96
+Individual: hw:core-128
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 128
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-128
+Individual: hw:core-144
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 144
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-144
+Individual: hw:core-160
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 160
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-160
+Individual: hw:core-192
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 192
+Individual: hw:EPYC9005
+    Facts: hw:supportsCore hw:core-192
+Individual: hw:module-16gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 16
+Individual: hw:EPYC9005
+    Facts: hw:supportsModule hw:module-16gb
+Individual: hw:module-32gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 32
+Individual: hw:EPYC9005
+    Facts: hw:supportsModule hw:module-32gb
+Individual: hw:module-64gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 64
+Individual: hw:EPYC9005
+    Facts: hw:supportsModule hw:module-64gb
+Individual: hw:module-128gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 128
+Individual: hw:EPYC9005
+    Facts: hw:supportsModule hw:module-128gb
+Individual: hw:core-16
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 16
+Individual: hw:Xeon6
+    Facts: hw:supportsCore hw:core-16
+Individual: hw:core-24
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 24
+Individual: hw:Xeon6
+    Facts: hw:supportsCore hw:core-24
+Individual: hw:core-32
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 32
+Individual: hw:Xeon6
+    Facts: hw:supportsCore hw:core-32
+Individual: hw:core-48
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 48
+Individual: hw:Xeon6
+    Facts: hw:supportsCore hw:core-48
+Individual: hw:core-64
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 64
+Individual: hw:Xeon6
+    Facts: hw:supportsCore hw:core-64
+Individual: hw:core-80
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 80
+Individual: hw:Xeon6
+    Facts: hw:supportsCore hw:core-80
+Individual: hw:core-96
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 96
+Individual: hw:Xeon6
+    Facts: hw:supportsCore hw:core-96
+Individual: hw:core-112
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 112
+Individual: hw:Xeon6
+    Facts: hw:supportsCore hw:core-112
+Individual: hw:core-128
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 128
+Individual: hw:Xeon6
+    Facts: hw:supportsCore hw:core-128
+Individual: hw:core-144
+    Types: hw:CoreConfiguration
+    Facts: hw:coreCount 144
+Individual: hw:Xeon6
+    Facts: hw:supportsCore hw:core-144
+Individual: hw:module-16gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 16
+Individual: hw:Xeon6
+    Facts: hw:supportsModule hw:module-16gb
+Individual: hw:module-32gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 32
+Individual: hw:Xeon6
+    Facts: hw:supportsModule hw:module-32gb
+Individual: hw:module-64gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 64
+Individual: hw:Xeon6
+    Facts: hw:supportsModule hw:module-64gb
+Individual: hw:module-96gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 96
+Individual: hw:Xeon6
+    Facts: hw:supportsModule hw:module-96gb
+Individual: hw:module-128gb
+    Types: hw:ModuleCapacity
+    Facts: hw:capacityGb 128
+Individual: hw:Xeon6
+    Facts: hw:supportsModule hw:module-128gb

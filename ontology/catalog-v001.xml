@@ -2,4 +2,5 @@
 <catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="public">
   <uri name="https://signals.zndx.org/sdg/imports/cco-module" uri="imports/cco-module.ttl"/>
   <uri name="https://signals.zndx.org/sdg/imports/cco-module/" uri="imports/cco-module.ttl"/>
+  <uri name="https://signals.zndx.org/sdg/hardware" uri="extensions/hardware-socket.owl"/>
 </catalog>
