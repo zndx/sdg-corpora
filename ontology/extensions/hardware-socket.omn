@@ -120,6 +120,12 @@ DataProperty: hw:gpuCount
 DataProperty: hw:systemCount
     Range: xsd:integer
     Annotations: rdfs:label "system count"@en
+DataProperty: hw:waferCount
+    Range: xsd:integer
+    Annotations: rdfs:label "wafers in one system"@en
+DataProperty: hw:sramGigabytes
+    Range: xsd:integer
+    Annotations: rdfs:label "on-wafer SRAM gigabytes"@en
 DataProperty: hw:capacityPetabytes
     Range: xsd:integer
     Annotations: rdfs:label "capacity petabytes"@en
@@ -127,7 +133,7 @@ DataProperty: hw:dramGibibytes
     Range: xsd:integer
     Annotations: rdfs:label "DRAM gibibytes"@en
 
-# Witnessed individuals. CS-3 has no published system count.
+# Witnessed individuals. A CS-3 deployment count is not a property of the system.
 Individual: hw:UltraStackMI350P-4
     Types: hw:ComposableAccelerator
     Annotations: rdfs:label "Liqid UltraStack MI350P, 4 GPUs"@en
@@ -139,6 +145,8 @@ Individual: hw:CeresV2
 Individual: hw:CS-3
     Types: hw:DisaggregatedInferenceSystem
     Annotations: rdfs:label "CS-3"@en
+    Annotations: rdfs:comment "One system is one WSE-3. The 900,000 cores are on the wafer. 125 PFLOPS is FP16 and the datasheet marks it sparse. Memory on the system is SRAM, not DRAM. A rack of two systems is not this individual."@en
+    Facts: hw:waferCount 1, hw:sramGigabytes 44, hw:supplyWatts 27000, hw:rackUnits 16
 Individual: hw:Galaxy
     Types: hw:AcceleratorSystem
     Annotations: rdfs:label "Tenstorrent Galaxy"@en
