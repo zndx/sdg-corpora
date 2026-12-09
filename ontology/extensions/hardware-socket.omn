@@ -80,6 +80,70 @@ Class: hw:CommonSP5ModuleCapacity
         and (inverse (hw:supportsModule) value hw:EPYC9004)
         and (inverse (hw:supportsModule) value hw:EPYC9005)
 
+# Inventory categories. A server chassis does not carry a Cerebras system
+# count, a Liqid GPU count, or a VAST capacity step.
+
+Class: hw:ServerChassis
+    Annotations: rdfs:label "server chassis"@en
+    SubClassOf: hw:Server
+Class: hw:ComposableAccelerator
+    Annotations: rdfs:label "composable accelerator"@en
+    SubClassOf: cco:ont00000995
+Class: hw:DisaggregatedInferenceSystem
+    Annotations: rdfs:label "disaggregated inference system"@en
+    SubClassOf: cco:ont00000995
+Class: hw:DisaggregatedStore
+    Annotations: rdfs:label "disaggregated store"@en
+    SubClassOf: cco:ont00000995
+Class: hw:AcceleratorSystem
+    Annotations: rdfs:label "accelerator system"@en
+    SubClassOf: cco:ont00000995
+Class: hw:AcceleratorRental
+    Annotations: rdfs:label "accelerator rental"@en
+    SubClassOf: cco:ont00000995
+
+DataProperty: hw:supplyWatts
+    Range: xsd:integer
+    Annotations: rdfs:label "supply watts"@en
+DataProperty: hw:rackUnits
+    Range: xsd:integer
+    Annotations: rdfs:label "rack units"@en
+DataProperty: hw:bayCount
+    Range: xsd:integer
+    Annotations: rdfs:label "drive bays"@en
+DataProperty: hw:driveTerabytes
+    Range: xsd:decimal
+    Annotations: rdfs:label "drive terabytes"@en
+DataProperty: hw:gpuCount
+    Range: xsd:integer
+    Annotations: rdfs:label "GPU count"@en
+DataProperty: hw:systemCount
+    Range: xsd:integer
+    Annotations: rdfs:label "system count"@en
+DataProperty: hw:capacityPetabytes
+    Range: xsd:integer
+    Annotations: rdfs:label "capacity petabytes"@en
+DataProperty: hw:dramGibibytes
+    Range: xsd:integer
+    Annotations: rdfs:label "DRAM gibibytes"@en
+
+# Witnessed individuals. CS-3 has no published system count.
+Individual: hw:UltraStackMI350P-4
+    Types: hw:ComposableAccelerator
+    Annotations: rdfs:label "Liqid UltraStack MI350P, 4 GPUs"@en
+    Facts: hw:gpuCount 4, hw:supplyWatts 4950, hw:rackUnits 6
+Individual: hw:CeresV2
+    Types: hw:DisaggregatedStore
+    Annotations: rdfs:label "VAST Ceres V2 DBox"@en
+    Facts: hw:supplyWatts 850, hw:rackUnits 1
+Individual: hw:CS-3
+    Types: hw:DisaggregatedInferenceSystem
+    Annotations: rdfs:label "CS-3"@en
+Individual: hw:Galaxy
+    Types: hw:AcceleratorSystem
+    Annotations: rdfs:label "Tenstorrent Galaxy"@en
+    Facts: hw:supplyWatts 12000, hw:rackUnits 6, hw:dramGibibytes 1024
+
 Individual: hw:SP5
     Types: hw:ProcessorSocket
     Annotations: rdfs:label "SP5"@en
