@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://signals.zndx.org/sdg#"
+     xml:base="https://signals.zndx.org/sdg/portfolio-analysis"
+     xmlns:obo="http://purl.obolibrary.org/obo/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="https://signals.zndx.org/sdg/portfolio-analysis">
+        <owl:imports rdf:resource="https://signals.zndx.org/sdg"/>
+        <rdfs:label>SDG portfolio analysis module</rdfs:label>
+        <rdfs:comment>Candidate extension. Not part of the certified sdg-ontology.owl until Aegir's ontology-quality service is green. Each paper strategy manages one portfolio. Cash and cash equivalents are allocation lines. The parts of one portfolio sum to that portfolio's capital.</rdfs:comment>
+    </owl:Ontology>
+
+    <owl:Class rdf:about="https://signals.zndx.org/sdg#Allocation">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000020"/>
+        <obo:IAO_0000115>A specifically dependent continuant that is one line of a single portfolio, stating an integer number of basis points of that portfolio's capital and what those points are allocated to. The lines of one portfolio sum to 10000 basis points.</obo:IAO_0000115>
+        <rdfs:label>allocation</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://signals.zndx.org/sdg#CashEquivalent">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <obo:IAO_0000115>Cash or a cash-equivalent instrument that an allocation line of a portfolio may be allocated to, including a portfolio whose every line is cash.</obo:IAO_0000115>
+        <rdfs:label>cash equivalent</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://signals.zndx.org/sdg#Portfolio">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000040"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://signals.zndx.org/sdg#hasAllocation"/>
+                        <owl:someValuesFrom rdf:resource="https://signals.zndx.org/sdg#Allocation"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <obo:IAO_0000115>An independent continuant that has at least one allocation line. The lines, which may be cash or cash equivalents, sum to that portfolio's own capital and to no other portfolio's capital.</obo:IAO_0000115>
+        <rdfs:label>portfolio</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://signals.zndx.org/sdg#PaperStrategy">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000002"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://signals.zndx.org/sdg#managesPortfolio"/>
+                        <owl:onClass rdf:resource="https://signals.zndx.org/sdg#Portfolio"/>
+                        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <obo:IAO_0000115>A continuant that manages exactly one portfolio whose trades are simulated. A second paper strategy is a second continuant and a second portfolio.</obo:IAO_0000115>
+        <rdfs:label>paper strategy</rdfs:label>
+    </owl:Class>
+
+    <owl:ObjectProperty rdf:about="https://signals.zndx.org/sdg#hasAllocation">
+        <rdfs:domain rdf:resource="https://signals.zndx.org/sdg#Portfolio"/>
+        <rdfs:range rdf:resource="https://signals.zndx.org/sdg#Allocation"/>
+        <rdfs:label>has allocation</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://signals.zndx.org/sdg#allocatedTo">
+        <rdfs:domain rdf:resource="https://signals.zndx.org/sdg#Allocation"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+        <rdfs:label>allocated to</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:DatatypeProperty rdf:about="https://signals.zndx.org/sdg#basisPoints">
+        <rdfs:domain rdf:resource="https://signals.zndx.org/sdg#Allocation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <obo:IAO_0000115>The integer number of basis points of its portfolio's capital that this allocation line takes. The lines of one portfolio sum to 10000.</obo:IAO_0000115>
+        <rdfs:label>basis points</rdfs:label>
+    </owl:DatatypeProperty>
+</rdf:RDF>
