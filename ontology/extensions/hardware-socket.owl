@@ -2215,6 +2215,31 @@
   <owl:disjointWith rdf:resource="#ServerChassis"/>
 </owl:Class>
 
+<owl:Class rdf:about="#Deployment">
+  <rdfs:label xml:lang="en">deployment</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#HostedDeployment">
+  <rdfs:label xml:lang="en">hosted deployment</rdfs:label>
+  <rdfs:subClassOf rdf:resource="#Deployment"/>
+  <owl:disjointWith rdf:resource="#OnsiteDeployment"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OnsiteDeployment">
+  <rdfs:label xml:lang="en">onsite deployment</rdfs:label>
+  <rdfs:subClassOf rdf:resource="#Deployment"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Hosted">
+  <rdf:type rdf:resource="#HostedDeployment"/>
+  <rdfs:label xml:lang="en">Hosted</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Onsite">
+  <rdf:type rdf:resource="#OnsiteDeployment"/>
+  <rdfs:label xml:lang="en">Onsite</rdfs:label>
+</owl:NamedIndividual>
+
 <owl:NamedIndividual rdf:about="#Blackhole">
   <rdf:type rdf:resource="#AcceleratorArchitecture"/>
   <rdfs:label xml:lang="en">Blackhole</rdfs:label>

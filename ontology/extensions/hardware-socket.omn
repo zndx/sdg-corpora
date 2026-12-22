@@ -344,6 +344,26 @@ Class: hw:GalaxySystem
         and (hw:sramTenths value 62)
     DisjointWith: hw:ComposableAccelerator, hw:ServerChassis
 
+Class: hw:Deployment
+    Annotations: rdfs:label "deployment"@en
+    Annotations: iao:0000115 "A hosting arrangement a page states. It is not a server and not an accelerator."@en
+Class: hw:HostedDeployment
+    Annotations: rdfs:label "hosted deployment"@en
+    Annotations: iao:0000115 "Hosting by the Rack Unit. The Rolling Stock homepage states that this deployment uses power Rolling Stock sources."@en
+    SubClassOf: hw:Deployment
+Class: hw:OnsiteDeployment
+    Annotations: rdfs:label "onsite deployment"@en
+    Annotations: iao:0000115 "A deployment outside the Rack Unit offering. The homepage states Onsite. The Onsite page states BYO power where site capacity is already contracted, and also sourced power."@en
+    SubClassOf: hw:Deployment
+DisjointClasses: hw:HostedDeployment, hw:OnsiteDeployment
+
+Individual: hw:Hosted
+    Annotations: rdfs:label "Hosted"@en
+    Types: hw:HostedDeployment
+Individual: hw:Onsite
+    Annotations: rdfs:label "Onsite"@en
+    Types: hw:OnsiteDeployment
+
 Individual: hw:Blackhole
     Annotations: rdfs:label "Blackhole"@en
     Types: hw:AcceleratorArchitecture
