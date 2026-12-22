@@ -5,9 +5,11 @@
 # the SKOS vocabulary; it is not the format for these class axioms.
 #
 # A processor class bears the core counts and module sizes witnessed on
-# a Colfax configuration menu. A server with that class and socket
-# inherits them by a property chain. Nothing here is an installed DIMM
-# or an installed core count. 96 GB is on the Genoa and Xeon menus and
+# a configuration menu. A server with that class and socket inherits them
+# by a property chain. Those menu sizes are not an installed DIMM and not
+# an installed core count. An installed module is a separate part: its bus
+# speed has to be one the processor class publishes, and the processor has
+# to be one the socket accepts. 96 GB is on the Genoa and Xeon menus and
 # not on the Turin menu, so it is not a common SP5 module.
 
 Prefix: owl: <http://www.w3.org/2002/07/owl#>
@@ -66,6 +68,46 @@ ObjectProperty: hw:systemSupportsModule
     SubPropertyChain: hw:hasProcessorClass o hw:supportsModule
 ObjectProperty: hw:systemSupportsMemoryKind
     SubPropertyChain: hw:hasSocket o hw:supportsMemoryKind
+
+# A server is the socket, the processor, and the installed module. The socket
+# accepts only its processor classes. The processor class accepts only the
+# DDR5 rates its pages publish. A module of another rate, or a processor the
+# socket does not accept, makes the server unsatisfiable.
+Class: hw:MemoryModule
+    Annotations: rdfs:label "memory module"@en
+    Annotations: rdfs:comment "A DIMM installed in the server. It is a material artifact, not a supported capacity on the menu."@en
+    SubClassOf: cco:ont00000995
+Class: hw:MemoryBus
+    Annotations: rdfs:label "memory bus speed"@en
+    Annotations: rdfs:comment "A published DDR5 transfer rate. The rate is the specification of the module."@en
+ObjectProperty: hw:hasModule
+    Annotations: rdfs:label "has module"@en
+    Domain: hw:Server
+    Range: hw:MemoryModule
+ObjectProperty: hw:hasBusSpeed
+    Annotations: rdfs:label "has bus speed"@en
+    Domain: hw:MemoryModule
+    Range: hw:MemoryBus
+
+Class: hw:SP5Host
+    EquivalentTo: hw:Server and (hw:hasSocket value hw:SP5)
+    SubClassOf: hw:hasProcessorClass only ({hw:EPYC9004, hw:EPYC9005})
+Class: hw:LGA4710Host
+    EquivalentTo: hw:Server and (hw:hasSocket value hw:LGA4710)
+    SubClassOf: hw:hasProcessorClass only ({hw:Xeon6})
+Class: hw:GenoaHost
+    Annotations: rdfs:comment "EPYC 9004 publishes 4800 MT/s on the Colfax SP5 sheet and 5600 MT/s on CX21460s-NVMe4-E9. 6400 MT/s is a Turin rate."@en
+    EquivalentTo: hw:Server and (hw:hasProcessorClass value hw:EPYC9004)
+    SubClassOf: hw:hasModule only (hw:hasBusSpeed only ({hw:bus-4800, hw:bus-5600}))
+Class: hw:TurinHost
+    Annotations: rdfs:comment "EPYC 9005 publishes 5600 MT/s on CX21460s-NVMe4-E9, 6000 MT/s on the Colfax SP5 sheet, and 6400 MT/s on the ICC Turin menu."@en
+    EquivalentTo: hw:Server and (hw:hasProcessorClass value hw:EPYC9005)
+    SubClassOf: hw:hasModule only (hw:hasBusSpeed only ({hw:bus-5600, hw:bus-6000, hw:bus-6400}))
+Class: hw:Xeon6Host
+    Annotations: rdfs:comment "The LGA 4710 Xeon 6 class publishes 5600 MT/s on the 6710E line. 6400 MT/s is the 6900-series rate and is not this socket."@en
+    EquivalentTo: hw:Server and (hw:hasProcessorClass value hw:Xeon6)
+    SubClassOf: hw:hasSocket only ({hw:LGA4710}), hw:hasModule only (hw:hasBusSpeed only ({hw:bus-5600}))
+
 DataProperty: hw:coreCount
     Range: xsd:integer
 DataProperty: hw:capacityGb
@@ -175,6 +217,21 @@ Individual: hw:DDR5-RDIMM
 Individual: hw:DDR5-LRDIMM
     Types: hw:MemoryKind
     Annotations: rdfs:label "DDR5 LRDIMM"@en
+Individual: hw:bus-4800
+    Types: hw:MemoryBus
+    Annotations: rdfs:label "4800 MT/s"@en
+Individual: hw:bus-5600
+    Types: hw:MemoryBus
+    Annotations: rdfs:label "5600 MT/s"@en
+Individual: hw:bus-6000
+    Types: hw:MemoryBus
+    Annotations: rdfs:label "6000 MT/s"@en
+Individual: hw:bus-6400
+    Types: hw:MemoryBus
+    Annotations: rdfs:label "6400 MT/s"@en
+DifferentIndividuals: hw:EPYC9004, hw:EPYC9005, hw:Xeon6
+DifferentIndividuals: hw:bus-4800, hw:bus-5600, hw:bus-6000, hw:bus-6400
+DifferentIndividuals: hw:SP5, hw:LGA4710
 
 Individual: hw:core-16
     Types: hw:CoreConfiguration
