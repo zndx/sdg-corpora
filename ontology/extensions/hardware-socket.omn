@@ -108,6 +108,84 @@ Class: hw:Xeon6Host
     EquivalentTo: hw:Server and (hw:hasProcessorClass value hw:Xeon6)
     SubClassOf: hw:hasSocket only ({hw:LGA4710}), hw:hasModule only (hw:hasBusSpeed only ({hw:bus-5600}))
 
+# A bay is the socket in the chassis. A drive is the device that occupies one
+# bay. A disk is the published capacity of that drive. The counts are the
+# printed bay counts, not a title that disagrees with the body.
+Class: hw:DriveBay
+    Annotations: rdfs:label "drive bay"@en
+    SubClassOf: cco:ont00000995
+Class: hw:NvmeBay
+    Annotations: rdfs:label "NVMe bay"@en
+    SubClassOf: hw:DriveBay
+Class: hw:SataBay
+    Annotations: rdfs:label "SATA bay"@en
+    SubClassOf: hw:DriveBay
+Class: hw:M2Bay
+    Annotations: rdfs:label "M.2 bay"@en
+    SubClassOf: hw:DriveBay
+DisjointClasses: hw:NvmeBay, hw:SataBay, hw:M2Bay
+
+Class: hw:Drive
+    Annotations: rdfs:label "drive"@en
+    SubClassOf: cco:ont00000995
+Class: hw:NvmeDrive
+    Annotations: rdfs:label "NVMe drive"@en
+    SubClassOf: hw:Drive, hw:occupies only hw:NvmeBay, hw:hasDisk only ({hw:disk-1-92tb, hw:disk-3-84tb, hw:disk-7-68tb, hw:disk-15-36tb})
+Class: hw:SataDrive
+    Annotations: rdfs:label "SATA drive"@en
+    SubClassOf: hw:Drive, hw:occupies only hw:SataBay, hw:hasDisk only ({hw:disk-8tb, hw:disk-10tb, hw:disk-12tb, hw:disk-16tb, hw:disk-20tb, hw:disk-24tb})
+Class: hw:M2Drive
+    Annotations: rdfs:label "M.2 drive"@en
+    SubClassOf: hw:Drive, hw:occupies only hw:M2Bay, hw:hasDisk only ({hw:disk-480gb, hw:disk-960gb, hw:disk-1920gb, hw:disk-3840gb})
+DisjointClasses: hw:NvmeDrive, hw:SataDrive, hw:M2Drive
+
+Class: hw:Disk
+    Annotations: rdfs:label "disk"@en
+    Annotations: rdfs:comment "A published drive capacity. 1.92 TB is not 1920 GB."@en
+Class: hw:ChassisModel
+    Annotations: rdfs:label "chassis model"@en
+    SubClassOf: cco:ont00000995
+
+ObjectProperty: hw:hasChassis
+    Annotations: rdfs:label "has chassis"@en
+    Domain: hw:Server
+    Range: hw:ChassisModel
+ObjectProperty: hw:hasDrive
+    Annotations: rdfs:label "has drive"@en
+    Domain: hw:Server
+    Range: hw:Drive
+ObjectProperty: hw:hasBay
+    Annotations: rdfs:label "has bay"@en
+    Domain: hw:Server
+    Range: hw:DriveBay
+ObjectProperty: hw:occupies
+    Annotations: rdfs:label "occupies"@en
+    Characteristics: InverseFunctional
+    Domain: hw:Drive
+    Range: hw:DriveBay
+ObjectProperty: hw:hasDisk
+    Annotations: rdfs:label "has disk"@en
+    Domain: hw:Drive
+    Range: hw:Disk
+
+ObjectProperty: hw:installedBay
+    Annotations: rdfs:label "installed bay"@en
+    Annotations: rdfs:comment "The bay an installed drive occupies. It has to be one of the bays the chassis prints."@en
+    SubPropertyChain: hw:hasDrive o hw:occupies
+
+Class: hw:CX2275sHost
+    Annotations: rdfs:comment "CX2275s-NVMe4-S24-E9 prints 24x 2.5 inch NVMe and 2x M.2. The menu is 1.92, 3.84, 7.68, or 15.36 TB, and M.2 at 480, 960, 1920, or 3840 GB."@en
+    EquivalentTo: hw:Server and (hw:hasChassis value hw:CX2275s)
+    SubClassOf: hw:hasDrive only (hw:NvmeDrive or hw:M2Drive), hw:installedBay only ({hw:CX2275s-nvme-1, hw:CX2275s-nvme-2, hw:CX2275s-nvme-3, hw:CX2275s-nvme-4, hw:CX2275s-nvme-5, hw:CX2275s-nvme-6, hw:CX2275s-nvme-7, hw:CX2275s-nvme-8, hw:CX2275s-nvme-9, hw:CX2275s-nvme-10, hw:CX2275s-nvme-11, hw:CX2275s-nvme-12, hw:CX2275s-nvme-13, hw:CX2275s-nvme-14, hw:CX2275s-nvme-15, hw:CX2275s-nvme-16, hw:CX2275s-nvme-17, hw:CX2275s-nvme-18, hw:CX2275s-nvme-19, hw:CX2275s-nvme-20, hw:CX2275s-nvme-21, hw:CX2275s-nvme-22, hw:CX2275s-nvme-23, hw:CX2275s-nvme-24, hw:CX2275s-m2-1, hw:CX2275s-m2-2})
+Class: hw:CX21460sHost
+    Annotations: rdfs:comment "CX21460s-NVMe4-E9 prints 6x 2.5 inch NVMe and 2x M.2 per node. The M.2 menu is 480 or 960 GB. 1920 GB is published on the other chassis, not this one."@en
+    EquivalentTo: hw:Server and (hw:hasChassis value hw:CX21460s)
+    SubClassOf: hw:hasDrive only ((hw:NvmeDrive and (hw:hasDisk only ({hw:disk-1-92tb, hw:disk-3-84tb, hw:disk-7-68tb, hw:disk-15-36tb}))) or (hw:M2Drive and (hw:hasDisk only ({hw:disk-480gb, hw:disk-960gb})))), hw:installedBay only ({hw:CX21460s-nvme-1, hw:CX21460s-nvme-2, hw:CX21460s-nvme-3, hw:CX21460s-nvme-4, hw:CX21460s-nvme-5, hw:CX21460s-nvme-6, hw:CX21460s-m2-1, hw:CX21460s-m2-2})
+Class: hw:CX1150sHost
+    Annotations: rdfs:comment "CX1150s-S4-X6 prints 4x 3.5 inch hot-swap SATA. The menu adds two M.2 bays at 480, 960, 1920, or 3840 GB, and SATA disks at 8, 10, 12, 16, 20, or 24 TB."@en
+    EquivalentTo: hw:Server and (hw:hasChassis value hw:CX1150s)
+    SubClassOf: hw:hasDrive only (hw:SataDrive or hw:M2Drive), hw:installedBay only ({hw:CX1150s-sata-1, hw:CX1150s-sata-2, hw:CX1150s-sata-3, hw:CX1150s-sata-4, hw:CX1150s-m2-1, hw:CX1150s-m2-2})
+
 DataProperty: hw:coreCount
     Range: xsd:integer
 DataProperty: hw:capacityGb
@@ -153,6 +231,15 @@ DataProperty: hw:rackUnits
 DataProperty: hw:bayCount
     Range: xsd:integer
     Annotations: rdfs:label "drive bays"@en
+DataProperty: hw:nvmeBays
+    Range: xsd:integer
+    Annotations: rdfs:label "NVMe bays"@en
+DataProperty: hw:sataBays
+    Range: xsd:integer
+    Annotations: rdfs:label "SATA bays"@en
+DataProperty: hw:m2Bays
+    Range: xsd:integer
+    Annotations: rdfs:label "M.2 bays"@en
 DataProperty: hw:driveTerabytes
     Range: xsd:decimal
     Annotations: rdfs:label "drive terabytes"@en
@@ -231,6 +318,187 @@ Individual: hw:bus-6400
     Annotations: rdfs:label "6400 MT/s"@en
 DifferentIndividuals: hw:EPYC9004, hw:EPYC9005, hw:Xeon6
 DifferentIndividuals: hw:bus-4800, hw:bus-5600, hw:bus-6000, hw:bus-6400
+
+Individual: hw:disk-1-92tb
+    Types: hw:Disk
+    Annotations: rdfs:label "1.92 TB"@en
+Individual: hw:disk-3-84tb
+    Types: hw:Disk
+    Annotations: rdfs:label "3.84 TB"@en
+Individual: hw:disk-7-68tb
+    Types: hw:Disk
+    Annotations: rdfs:label "7.68 TB"@en
+Individual: hw:disk-15-36tb
+    Types: hw:Disk
+    Annotations: rdfs:label "15.36 TB"@en
+Individual: hw:disk-480gb
+    Types: hw:Disk
+    Annotations: rdfs:label "480 GB"@en
+Individual: hw:disk-960gb
+    Types: hw:Disk
+    Annotations: rdfs:label "960 GB"@en
+Individual: hw:disk-1920gb
+    Types: hw:Disk
+    Annotations: rdfs:label "1920 GB"@en
+Individual: hw:disk-3840gb
+    Types: hw:Disk
+    Annotations: rdfs:label "3840 GB"@en
+Individual: hw:disk-8tb
+    Types: hw:Disk
+    Annotations: rdfs:label "8 TB"@en
+Individual: hw:disk-10tb
+    Types: hw:Disk
+    Annotations: rdfs:label "10 TB"@en
+Individual: hw:disk-12tb
+    Types: hw:Disk
+    Annotations: rdfs:label "12 TB"@en
+Individual: hw:disk-16tb
+    Types: hw:Disk
+    Annotations: rdfs:label "16 TB"@en
+Individual: hw:disk-20tb
+    Types: hw:Disk
+    Annotations: rdfs:label "20 TB"@en
+Individual: hw:disk-24tb
+    Types: hw:Disk
+    Annotations: rdfs:label "24 TB"@en
+DifferentIndividuals: hw:disk-1-92tb, hw:disk-3-84tb, hw:disk-7-68tb, hw:disk-15-36tb, hw:disk-480gb, hw:disk-960gb, hw:disk-1920gb, hw:disk-3840gb, hw:disk-8tb, hw:disk-10tb, hw:disk-12tb, hw:disk-16tb, hw:disk-20tb, hw:disk-24tb
+
+Individual: hw:CX2275s
+    Types: hw:ChassisModel
+    Annotations: rdfs:label "CX2275s-NVMe4-S24-E9"@en
+    Facts: hw:nvmeBays 24, hw:sataBays 0, hw:m2Bays 2
+Individual: hw:CX21460s
+    Types: hw:ChassisModel
+    Annotations: rdfs:label "CX21460s-NVMe4-E9"@en
+    Facts: hw:nvmeBays 6, hw:sataBays 0, hw:m2Bays 2
+Individual: hw:CX1150s
+    Types: hw:ChassisModel
+    Annotations: rdfs:label "CX1150s-S4-X6"@en
+    Facts: hw:nvmeBays 0, hw:sataBays 4, hw:m2Bays 2
+Individual: hw:CX2275s-nvme-1
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 1"@en
+Individual: hw:CX2275s-nvme-2
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 2"@en
+Individual: hw:CX2275s-nvme-3
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 3"@en
+Individual: hw:CX2275s-nvme-4
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 4"@en
+Individual: hw:CX2275s-nvme-5
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 5"@en
+Individual: hw:CX2275s-nvme-6
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 6"@en
+Individual: hw:CX2275s-nvme-7
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 7"@en
+Individual: hw:CX2275s-nvme-8
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 8"@en
+Individual: hw:CX2275s-nvme-9
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 9"@en
+Individual: hw:CX2275s-nvme-10
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 10"@en
+Individual: hw:CX2275s-nvme-11
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 11"@en
+Individual: hw:CX2275s-nvme-12
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 12"@en
+Individual: hw:CX2275s-nvme-13
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 13"@en
+Individual: hw:CX2275s-nvme-14
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 14"@en
+Individual: hw:CX2275s-nvme-15
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 15"@en
+Individual: hw:CX2275s-nvme-16
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 16"@en
+Individual: hw:CX2275s-nvme-17
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 17"@en
+Individual: hw:CX2275s-nvme-18
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 18"@en
+Individual: hw:CX2275s-nvme-19
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 19"@en
+Individual: hw:CX2275s-nvme-20
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 20"@en
+Individual: hw:CX2275s-nvme-21
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 21"@en
+Individual: hw:CX2275s-nvme-22
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 22"@en
+Individual: hw:CX2275s-nvme-23
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 23"@en
+Individual: hw:CX2275s-nvme-24
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX2275s nvme bay 24"@en
+Individual: hw:CX2275s-m2-1
+    Types: hw:M2Bay
+    Annotations: rdfs:label "CX2275s m2 bay 1"@en
+Individual: hw:CX2275s-m2-2
+    Types: hw:M2Bay
+    Annotations: rdfs:label "CX2275s m2 bay 2"@en
+Individual: hw:CX21460s-nvme-1
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX21460s nvme bay 1"@en
+Individual: hw:CX21460s-nvme-2
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX21460s nvme bay 2"@en
+Individual: hw:CX21460s-nvme-3
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX21460s nvme bay 3"@en
+Individual: hw:CX21460s-nvme-4
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX21460s nvme bay 4"@en
+Individual: hw:CX21460s-nvme-5
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX21460s nvme bay 5"@en
+Individual: hw:CX21460s-nvme-6
+    Types: hw:NvmeBay
+    Annotations: rdfs:label "CX21460s nvme bay 6"@en
+Individual: hw:CX21460s-m2-1
+    Types: hw:M2Bay
+    Annotations: rdfs:label "CX21460s m2 bay 1"@en
+Individual: hw:CX21460s-m2-2
+    Types: hw:M2Bay
+    Annotations: rdfs:label "CX21460s m2 bay 2"@en
+Individual: hw:CX1150s-sata-1
+    Types: hw:SataBay
+    Annotations: rdfs:label "CX1150s sata bay 1"@en
+Individual: hw:CX1150s-sata-2
+    Types: hw:SataBay
+    Annotations: rdfs:label "CX1150s sata bay 2"@en
+Individual: hw:CX1150s-sata-3
+    Types: hw:SataBay
+    Annotations: rdfs:label "CX1150s sata bay 3"@en
+Individual: hw:CX1150s-sata-4
+    Types: hw:SataBay
+    Annotations: rdfs:label "CX1150s sata bay 4"@en
+Individual: hw:CX1150s-m2-1
+    Types: hw:M2Bay
+    Annotations: rdfs:label "CX1150s m2 bay 1"@en
+Individual: hw:CX1150s-m2-2
+    Types: hw:M2Bay
+    Annotations: rdfs:label "CX1150s m2 bay 2"@en
+DifferentIndividuals: hw:CX2275s-nvme-1, hw:CX2275s-nvme-2, hw:CX2275s-nvme-3, hw:CX2275s-nvme-4, hw:CX2275s-nvme-5, hw:CX2275s-nvme-6, hw:CX2275s-nvme-7, hw:CX2275s-nvme-8, hw:CX2275s-nvme-9, hw:CX2275s-nvme-10, hw:CX2275s-nvme-11, hw:CX2275s-nvme-12, hw:CX2275s-nvme-13, hw:CX2275s-nvme-14, hw:CX2275s-nvme-15, hw:CX2275s-nvme-16, hw:CX2275s-nvme-17, hw:CX2275s-nvme-18, hw:CX2275s-nvme-19, hw:CX2275s-nvme-20, hw:CX2275s-nvme-21, hw:CX2275s-nvme-22, hw:CX2275s-nvme-23, hw:CX2275s-nvme-24, hw:CX2275s-m2-1, hw:CX2275s-m2-2
+DifferentIndividuals: hw:CX21460s-nvme-1, hw:CX21460s-nvme-2, hw:CX21460s-nvme-3, hw:CX21460s-nvme-4, hw:CX21460s-nvme-5, hw:CX21460s-nvme-6, hw:CX21460s-m2-1, hw:CX21460s-m2-2
+DifferentIndividuals: hw:CX1150s-sata-1, hw:CX1150s-sata-2, hw:CX1150s-sata-3, hw:CX1150s-sata-4, hw:CX1150s-m2-1, hw:CX1150s-m2-2
+DifferentIndividuals: hw:CX2275s-nvme-1, hw:CX2275s-nvme-2, hw:CX2275s-nvme-3, hw:CX2275s-nvme-4, hw:CX2275s-nvme-5, hw:CX2275s-nvme-6, hw:CX2275s-nvme-7, hw:CX2275s-nvme-8, hw:CX2275s-nvme-9, hw:CX2275s-nvme-10, hw:CX2275s-nvme-11, hw:CX2275s-nvme-12, hw:CX2275s-nvme-13, hw:CX2275s-nvme-14, hw:CX2275s-nvme-15, hw:CX2275s-nvme-16, hw:CX2275s-nvme-17, hw:CX2275s-nvme-18, hw:CX2275s-nvme-19, hw:CX2275s-nvme-20, hw:CX2275s-nvme-21, hw:CX2275s-nvme-22, hw:CX2275s-nvme-23, hw:CX2275s-nvme-24, hw:CX2275s-m2-1, hw:CX2275s-m2-2, hw:CX21460s-nvme-1, hw:CX21460s-nvme-2, hw:CX21460s-nvme-3, hw:CX21460s-nvme-4, hw:CX21460s-nvme-5, hw:CX21460s-nvme-6, hw:CX21460s-m2-1, hw:CX21460s-m2-2, hw:CX1150s-sata-1, hw:CX1150s-sata-2, hw:CX1150s-sata-3, hw:CX1150s-sata-4, hw:CX1150s-m2-1, hw:CX1150s-m2-2
 DifferentIndividuals: hw:SP5, hw:LGA4710
 
 Individual: hw:core-16
