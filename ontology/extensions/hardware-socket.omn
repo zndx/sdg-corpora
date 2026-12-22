@@ -191,6 +191,42 @@ ObjectProperty: hw:installedBay
     Annotations: rdfs:comment "The bay an installed drive occupies. It has to be one of the bays the chassis prints."@en
     SubPropertyChain: hw:hasDrive o hw:occupies
 
+# A standard rack is 42 rack units. A yard is optional. The product page and
+# the docs say one yard fits in 2RU or less, so a yard fills units 41 and 42
+# and no others. No smaller height is published. fills is inverse functional,
+# so a server cannot take a unit the yard already fills.
+Class: hw:RackUnit
+    Annotations: rdfs:label "rack unit"@en
+    SubClassOf: cco:ont00000995
+Class: hw:Rack
+    Annotations: rdfs:label "rack"@en
+    SubClassOf: cco:ont00000995
+Class: hw:Equipment
+    Annotations: rdfs:label "equipment"@en
+    SubClassOf: cco:ont00000995
+Class: hw:Server
+    SubClassOf: hw:Equipment
+Class: hw:Yard
+    Annotations: rdfs:label "yard"@en
+    Annotations: rdfs:comment "One Rolling Stock yard. It fits in 2RU or less and reserves rack units 41 and 42. https://www.rollingstock.net/products/yard/"@en
+    SubClassOf: hw:Equipment, hw:fills value hw:rack-u-41, hw:fills value hw:rack-u-42, hw:fills only ({hw:rack-u-41, hw:rack-u-42})
+ObjectProperty: hw:fills
+    Annotations: rdfs:label "fills"@en
+    Characteristics: InverseFunctional
+    Domain: hw:Equipment
+    Range: hw:RackUnit
+ObjectProperty: hw:holds
+    Annotations: rdfs:label "holds"@en
+    Domain: hw:Rack
+    Range: hw:Equipment
+ObjectProperty: hw:installedUnit
+    Annotations: rdfs:label "installed unit"@en
+    SubPropertyChain: hw:holds o hw:fills
+Class: hw:StandardRack
+    Annotations: rdfs:label "42U rack"@en
+    EquivalentTo: hw:Rack
+    SubClassOf: hw:holds only (hw:fills only ({hw:rack-u-1, hw:rack-u-2, hw:rack-u-3, hw:rack-u-4, hw:rack-u-5, hw:rack-u-6, hw:rack-u-7, hw:rack-u-8, hw:rack-u-9, hw:rack-u-10, hw:rack-u-11, hw:rack-u-12, hw:rack-u-13, hw:rack-u-14, hw:rack-u-15, hw:rack-u-16, hw:rack-u-17, hw:rack-u-18, hw:rack-u-19, hw:rack-u-20, hw:rack-u-21, hw:rack-u-22, hw:rack-u-23, hw:rack-u-24, hw:rack-u-25, hw:rack-u-26, hw:rack-u-27, hw:rack-u-28, hw:rack-u-29, hw:rack-u-30, hw:rack-u-31, hw:rack-u-32, hw:rack-u-33, hw:rack-u-34, hw:rack-u-35, hw:rack-u-36, hw:rack-u-37, hw:rack-u-38, hw:rack-u-39, hw:rack-u-40, hw:rack-u-41, hw:rack-u-42}))
+
 Class: hw:CX2275sHost
     Annotations: rdfs:comment "CX2275s-NVMe4-S24-E9 prints 24 2.5 inch NVMe bays and 2 M.2 slots. The NVMe menu is 1.92, 3.84, 7.68, or 15.36 TB. The M.2 menu is 480, 960, 1920, or 3840 GB."@en
     EquivalentTo: hw:Server and (hw:hasChassis value hw:CX2275s)
@@ -525,6 +561,133 @@ DifferentIndividuals: hw:CX2275s-nvme-1, hw:CX2275s-nvme-2, hw:CX2275s-nvme-3, h
 DifferentIndividuals: hw:CX21460s-nvme-1, hw:CX21460s-nvme-2, hw:CX21460s-nvme-3, hw:CX21460s-nvme-4, hw:CX21460s-nvme-5, hw:CX21460s-nvme-6, hw:CX21460s-m2-1, hw:CX21460s-m2-2
 DifferentIndividuals: hw:CX1150s-sata-1, hw:CX1150s-sata-2, hw:CX1150s-sata-3, hw:CX1150s-sata-4, hw:CX1150s-m2-1, hw:CX1150s-m2-2
 DifferentIndividuals: hw:CX2275s-nvme-1, hw:CX2275s-nvme-2, hw:CX2275s-nvme-3, hw:CX2275s-nvme-4, hw:CX2275s-nvme-5, hw:CX2275s-nvme-6, hw:CX2275s-nvme-7, hw:CX2275s-nvme-8, hw:CX2275s-nvme-9, hw:CX2275s-nvme-10, hw:CX2275s-nvme-11, hw:CX2275s-nvme-12, hw:CX2275s-nvme-13, hw:CX2275s-nvme-14, hw:CX2275s-nvme-15, hw:CX2275s-nvme-16, hw:CX2275s-nvme-17, hw:CX2275s-nvme-18, hw:CX2275s-nvme-19, hw:CX2275s-nvme-20, hw:CX2275s-nvme-21, hw:CX2275s-nvme-22, hw:CX2275s-nvme-23, hw:CX2275s-nvme-24, hw:CX2275s-m2-1, hw:CX2275s-m2-2, hw:CX21460s-nvme-1, hw:CX21460s-nvme-2, hw:CX21460s-nvme-3, hw:CX21460s-nvme-4, hw:CX21460s-nvme-5, hw:CX21460s-nvme-6, hw:CX21460s-m2-1, hw:CX21460s-m2-2, hw:CX1150s-sata-1, hw:CX1150s-sata-2, hw:CX1150s-sata-3, hw:CX1150s-sata-4, hw:CX1150s-m2-1, hw:CX1150s-m2-2
+Individual: hw:rack-u-1
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 1"@en
+Individual: hw:rack-u-2
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 2"@en
+Individual: hw:rack-u-3
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 3"@en
+Individual: hw:rack-u-4
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 4"@en
+Individual: hw:rack-u-5
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 5"@en
+Individual: hw:rack-u-6
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 6"@en
+Individual: hw:rack-u-7
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 7"@en
+Individual: hw:rack-u-8
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 8"@en
+Individual: hw:rack-u-9
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 9"@en
+Individual: hw:rack-u-10
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 10"@en
+Individual: hw:rack-u-11
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 11"@en
+Individual: hw:rack-u-12
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 12"@en
+Individual: hw:rack-u-13
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 13"@en
+Individual: hw:rack-u-14
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 14"@en
+Individual: hw:rack-u-15
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 15"@en
+Individual: hw:rack-u-16
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 16"@en
+Individual: hw:rack-u-17
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 17"@en
+Individual: hw:rack-u-18
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 18"@en
+Individual: hw:rack-u-19
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 19"@en
+Individual: hw:rack-u-20
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 20"@en
+Individual: hw:rack-u-21
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 21"@en
+Individual: hw:rack-u-22
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 22"@en
+Individual: hw:rack-u-23
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 23"@en
+Individual: hw:rack-u-24
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 24"@en
+Individual: hw:rack-u-25
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 25"@en
+Individual: hw:rack-u-26
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 26"@en
+Individual: hw:rack-u-27
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 27"@en
+Individual: hw:rack-u-28
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 28"@en
+Individual: hw:rack-u-29
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 29"@en
+Individual: hw:rack-u-30
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 30"@en
+Individual: hw:rack-u-31
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 31"@en
+Individual: hw:rack-u-32
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 32"@en
+Individual: hw:rack-u-33
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 33"@en
+Individual: hw:rack-u-34
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 34"@en
+Individual: hw:rack-u-35
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 35"@en
+Individual: hw:rack-u-36
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 36"@en
+Individual: hw:rack-u-37
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 37"@en
+Individual: hw:rack-u-38
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 38"@en
+Individual: hw:rack-u-39
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 39"@en
+Individual: hw:rack-u-40
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 40"@en
+Individual: hw:rack-u-41
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 41"@en
+Individual: hw:rack-u-42
+    Types: hw:RackUnit
+    Annotations: rdfs:label "rack unit 42"@en
+DifferentIndividuals: hw:rack-u-1, hw:rack-u-2, hw:rack-u-3, hw:rack-u-4, hw:rack-u-5, hw:rack-u-6, hw:rack-u-7, hw:rack-u-8, hw:rack-u-9, hw:rack-u-10, hw:rack-u-11, hw:rack-u-12, hw:rack-u-13, hw:rack-u-14, hw:rack-u-15, hw:rack-u-16, hw:rack-u-17, hw:rack-u-18, hw:rack-u-19, hw:rack-u-20, hw:rack-u-21, hw:rack-u-22, hw:rack-u-23, hw:rack-u-24, hw:rack-u-25, hw:rack-u-26, hw:rack-u-27, hw:rack-u-28, hw:rack-u-29, hw:rack-u-30, hw:rack-u-31, hw:rack-u-32, hw:rack-u-33, hw:rack-u-34, hw:rack-u-35, hw:rack-u-36, hw:rack-u-37, hw:rack-u-38, hw:rack-u-39, hw:rack-u-40, hw:rack-u-41, hw:rack-u-42
 DifferentIndividuals: hw:SP5, hw:LGA4710
 
 Individual: hw:core-16
