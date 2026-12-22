@@ -17,6 +17,7 @@ Prefix: rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 Prefix: rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 Prefix: xsd: <http://www.w3.org/2001/XMLSchema#>
 Prefix: skos: <http://www.w3.org/2004/02/skos/core#>
+Prefix: iao: <http://purl.obolibrary.org/obo/IAO_>
 Prefix: dcterms: <http://purl.org/dc/terms/>
 Prefix: bfo: <http://purl.obolibrary.org/obo/BFO_>
 Prefix: cco: <https://www.commoncoreontologies.org/>
@@ -277,9 +278,11 @@ Class: hw:AcceleratorRental
     SubClassOf: cco:ont00000995
 
 DataProperty: hw:supplyWatts
+    Characteristics: Functional
     Range: xsd:integer
     Annotations: rdfs:label "supply watts"@en
 DataProperty: hw:rackUnits
+    Characteristics: Functional
     Range: xsd:integer
     Annotations: rdfs:label "rack units"@en
 DataProperty: hw:bayCount
@@ -313,8 +316,37 @@ DataProperty: hw:capacityPetabytes
     Range: xsd:integer
     Annotations: rdfs:label "capacity petabytes"@en
 DataProperty: hw:dramGibibytes
+    Characteristics: Functional
     Range: xsd:integer
     Annotations: rdfs:label "DRAM gibibytes"@en
+DataProperty: hw:sramTenths
+    Characteristics: Functional
+    Range: xsd:integer
+    Annotations: rdfs:label "SRAM tenths of a gigabyte"@en
+    Annotations: rdfs:comment "6.2 GB is 62 tenths. The page states 6.2 GB, not an integer gigabyte."@en
+
+ObjectProperty: hw:hasArchitecture
+    Characteristics: Functional
+    Annotations: rdfs:label "has architecture"@en
+    Domain: hw:AcceleratorSystem
+    Range: hw:AcceleratorArchitecture
+
+Class: hw:AcceleratorArchitecture
+    Annotations: rdfs:label "accelerator architecture"@en
+Class: hw:GalaxySystem
+    Annotations: rdfs:label "Tenstorrent Galaxy system"@en
+    Annotations: iao:0000115 "One Tenstorrent Galaxy. The page states 6U, 12 kW maximum, 1,024 GB GDDR6, and 6.2 GB SRAM. It is an accelerator system, not a GPU and not a CPU server. A published large-model configuration starts at four of these systems. How many systems hold Mistral Large 4 is calculated from these figures. It is not a second height."@en
+    EquivalentTo: hw:AcceleratorSystem
+        and (hw:hasArchitecture value hw:Blackhole)
+        and (hw:rackUnits value 6)
+        and (hw:supplyWatts value 12000)
+        and (hw:dramGibibytes value 1024)
+        and (hw:sramTenths value 62)
+    DisjointWith: hw:ComposableAccelerator, hw:ServerChassis
+
+Individual: hw:Blackhole
+    Annotations: rdfs:label "Blackhole"@en
+    Types: hw:AcceleratorArchitecture
 
 # Witnessed individuals. A CS-3 deployment count is not a property of the system.
 Individual: hw:UltraStackMI350P-4
@@ -331,9 +363,9 @@ Individual: hw:CS-3
     Annotations: rdfs:comment "One system is one WSE-3. The 900,000 cores are on the wafer. 125 PFLOPS is FP16 and the datasheet marks it sparse. Memory on the system is SRAM, not DRAM. A rack of two systems is not this individual."@en
     Facts: hw:waferCount 1, hw:sramGigabytes 44, hw:supplyWatts 27000, hw:rackUnits 16
 Individual: hw:Galaxy
-    Types: hw:AcceleratorSystem
+    Types: hw:GalaxySystem
     Annotations: rdfs:label "Tenstorrent Galaxy"@en
-    Facts: hw:supplyWatts 12000, hw:rackUnits 6, hw:dramGibibytes 1024
+    Facts: hw:hasArchitecture hw:Blackhole, hw:supplyWatts 12000, hw:rackUnits 6, hw:dramGibibytes 1024, hw:sramTenths 62
 
 Individual: hw:SP5
     Types: hw:ProcessorSocket
