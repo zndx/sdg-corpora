@@ -324,6 +324,18 @@ DataProperty: hw:sramTenths
     Range: xsd:integer
     Annotations: rdfs:label "SRAM tenths of a gigabyte"@en
     Annotations: rdfs:comment "6.2 GB is 62 tenths. The page states 6.2 GB, not an integer gigabyte."@en
+DataProperty: hw:sramMegabytes
+    Characteristics: Functional
+    Range: xsd:integer
+    Annotations: rdfs:label "SRAM megabytes"@en
+DataProperty: hw:ddr5Gibibytes
+    Characteristics: Functional
+    Range: xsd:integer
+    Annotations: rdfs:label "DDR5 gibibytes"@en
+DataProperty: hw:tensixCores
+    Characteristics: Functional
+    Range: xsd:integer
+    Annotations: rdfs:label "Tensix cores"@en
 
 ObjectProperty: hw:hasArchitecture
     Characteristics: Functional
@@ -333,16 +345,64 @@ ObjectProperty: hw:hasArchitecture
 
 Class: hw:AcceleratorArchitecture
     Annotations: rdfs:label "accelerator architecture"@en
+Class: hw:TenstorrentServer
+    Annotations: rdfs:label "Tenstorrent server"@en
+    Annotations: iao:0000115 "A Tenstorrent rack system. Galaxy and TT-LoudBox are the published servers."@en
+    SubClassOf: hw:AcceleratorSystem
+Class: hw:TenstorrentWorkstation
+    Annotations: rdfs:label "Tenstorrent workstation"@en
+    Annotations: iao:0000115 "A Tenstorrent desktop workstation. TT-QuietBox is the published workstation."@en
+    SubClassOf: hw:AcceleratorSystem
+Class: hw:TenstorrentCard
+    Annotations: rdfs:label "Tenstorrent card"@en
+    Annotations: iao:0000115 "A Tenstorrent PCIe add-in card. The Blackhole card table states p100a and p150a."@en
+    SubClassOf: hw:AcceleratorSystem
+DisjointClasses: hw:TenstorrentServer, hw:TenstorrentWorkstation, hw:TenstorrentCard
+
 Class: hw:GalaxySystem
     Annotations: rdfs:label "Tenstorrent Galaxy system"@en
-    Annotations: iao:0000115 "One Tenstorrent Galaxy. The page states 6U, 12 kW maximum, 1,024 GB GDDR6, and 6.2 GB SRAM. It is an accelerator system, not a GPU and not a CPU server. A published large-model configuration starts at four of these systems. How many systems hold Mistral Large 4 is calculated from these figures. It is not a second height."@en
-    EquivalentTo: hw:AcceleratorSystem
+    Annotations: iao:0000115 "One Tenstorrent Galaxy server. The page states 6U, 12 kW maximum, 1,024 GB GDDR6, and 6.2 GB SRAM. It is not a GPU and not a CPU server. A published large-model configuration starts at four of these systems. How many systems hold Mistral Large 4 is calculated from these figures. It is not a second height."@en
+    EquivalentTo: hw:TenstorrentServer
         and (hw:hasArchitecture value hw:Blackhole)
         and (hw:rackUnits value 6)
         and (hw:supplyWatts value 12000)
         and (hw:dramGibibytes value 1024)
         and (hw:sramTenths value 62)
     DisjointWith: hw:ComposableAccelerator, hw:ServerChassis
+Class: hw:LoudBoxSystem
+    Annotations: rdfs:label "TT-LoudBox Blackhole server"@en
+    Annotations: iao:0000115 "The TT-LoudBox Blackhole page states a 4U rackmount server, 8 Blackhole p150b processors, 2 AMD EPYC 9124 CPUs, 768 GB DDR5, and an expected peak of 4 kW. The page says those specifications can change."@en
+    EquivalentTo: hw:TenstorrentServer
+        and (hw:hasArchitecture value hw:Blackhole)
+        and (hw:rackUnits value 4)
+        and (hw:supplyWatts value 4000)
+        and (hw:ddr5Gibibytes value 768)
+Class: hw:QuietBoxSystem
+    Annotations: rdfs:label "TT-QuietBox Blackhole workstation"@en
+    Annotations: iao:0000115 "The TT-QuietBox Blackhole page states a liquid-cooled desktop workstation with four Blackhole processors, 480 Tensix cores, 720 MB SRAM, and 128 GB GDDR6. It does not state a rack height or a system watt."@en
+    EquivalentTo: hw:TenstorrentWorkstation
+        and (hw:hasArchitecture value hw:Blackhole)
+        and (hw:sramMegabytes value 720)
+        and (hw:dramGibibytes value 128)
+        and (hw:tensixCores value 480)
+Class: hw:P100aCard
+    Annotations: rdfs:label "Blackhole p100a card"@en
+    Annotations: iao:0000115 "The card table states part TC-03008, 120 Tensix cores, 180 MB SRAM, 28 GB GDDR6, and 300 W, active cooled for a desktop workstation."@en
+    EquivalentTo: hw:TenstorrentCard
+        and (hw:hasArchitecture value hw:Blackhole)
+        and (hw:tensixCores value 120)
+        and (hw:sramMegabytes value 180)
+        and (hw:dramGibibytes value 28)
+        and (hw:supplyWatts value 300)
+Class: hw:P150aCard
+    Annotations: rdfs:label "Blackhole p150a card"@en
+    Annotations: iao:0000115 "The card table states part TC-03003, 120 Tensix cores, 180 MB SRAM, 32 GB GDDR6, and 300 W, active cooled for a desktop workstation."@en
+    EquivalentTo: hw:TenstorrentCard
+        and (hw:hasArchitecture value hw:Blackhole)
+        and (hw:tensixCores value 120)
+        and (hw:sramMegabytes value 180)
+        and (hw:dramGibibytes value 32)
+        and (hw:supplyWatts value 300)
 
 Class: hw:Deployment
     Annotations: rdfs:label "deployment"@en
@@ -386,6 +446,22 @@ Individual: hw:Galaxy
     Types: hw:GalaxySystem
     Annotations: rdfs:label "Tenstorrent Galaxy"@en
     Facts: hw:hasArchitecture hw:Blackhole, hw:supplyWatts 12000, hw:rackUnits 6, hw:dramGibibytes 1024, hw:sramTenths 62
+Individual: hw:LoudBox
+    Types: hw:LoudBoxSystem
+    Annotations: rdfs:label "TT-LoudBox Blackhole"@en
+    Facts: hw:hasArchitecture hw:Blackhole, hw:rackUnits 4, hw:supplyWatts 4000, hw:ddr5Gibibytes 768
+Individual: hw:QuietBox
+    Types: hw:QuietBoxSystem
+    Annotations: rdfs:label "TT-QuietBox Blackhole"@en
+    Facts: hw:hasArchitecture hw:Blackhole, hw:sramMegabytes 720, hw:dramGibibytes 128, hw:tensixCores 480
+Individual: hw:p100a
+    Types: hw:P100aCard
+    Annotations: rdfs:label "Blackhole p100a"@en
+    Facts: hw:hasArchitecture hw:Blackhole, hw:tensixCores 120, hw:sramMegabytes 180, hw:dramGibibytes 28, hw:supplyWatts 300
+Individual: hw:p150a
+    Types: hw:P150aCard
+    Annotations: rdfs:label "Blackhole p150a"@en
+    Facts: hw:hasArchitecture hw:Blackhole, hw:tensixCores 120, hw:sramMegabytes 180, hw:dramGibibytes 32, hw:supplyWatts 300
 
 Individual: hw:SP5
     Types: hw:ProcessorSocket
