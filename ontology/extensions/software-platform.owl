@@ -3,27 +3,76 @@
          xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
          xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
          xmlns:owl="http://www.w3.org/2002/07/owl#"
-         xml:base="https://signals.zndx.org/sdg/software"
-         xmlns="https://signals.zndx.org/sdg/software#">
+         xml:base="https://signals.zndx.org/sdg"
+         xmlns="https://signals.zndx.org/sdg#">
 
-<owl:Ontology rdf:about="https://signals.zndx.org/sdg/software"/>
+<owl:Ontology rdf:about="https://signals.zndx.org/sdg/software">
+  <rdfs:seeAlso rdf:resource="https://signals.zndx.org/sdg"/>
+</owl:Ontology>
+
+<owl:Class rdf:about="http://purl.obolibrary.org/obo/BFO_0000031">
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">generically dependent continuant</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="https://www.commoncoreontologies.org/ont00000958">
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">information content entity</rdfs:label>
+  <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://www.commoncoreontologies.org/ont00000965">
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">prescriptive information content entity</rdfs:label>
+  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000958"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://www.commoncoreontologies.org/ont00000853">
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">descriptive information content entity</rdfs:label>
+  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000958"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://www.commoncoreontologies.org/ont00000653">
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">algorithm</rdfs:label>
+  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000965"/>
+</owl:Class>
+
+<owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/BFO_0000051">
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">has part</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="https://www.commoncoreontologies.org/ont00001808">
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">is about</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="https://www.commoncoreontologies.org/ont00001982">
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">describes</rdfs:label>
+</owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#offers">
+  <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
   <rdfs:domain rdf:resource="#SoftwarePlatform"/>
   <rdfs:range rdf:resource="#SupportedOffering"/>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#realizes">
+  <rdfs:subPropertyOf rdf:resource="https://www.commoncoreontologies.org/ont00001808"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The supported offering is about the upstream project. This is not bfo:realizes, which is a realizable entity realized in a process.</rdfs:comment>
   <rdfs:domain rdf:resource="#SupportedOffering"/>
   <rdfs:range rdf:resource="#UpstreamProject"/>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="#describesOffering">
+  <rdfs:subPropertyOf rdf:resource="https://www.commoncoreontologies.org/ont00001982"/>
+  <rdfs:domain rdf:resource="#Capability"/>
+  <rdfs:range rdf:resource="#SupportedOffering"/>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="#states">
+  <owl:inverseOf rdf:resource="#describesOffering"/>
   <rdfs:domain rdf:resource="#SupportedOffering"/>
   <rdfs:range rdf:resource="#Capability"/>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#differsBy">
+  <rdfs:subPropertyOf rdf:resource="https://www.commoncoreontologies.org/ont00001982"/>
   <rdfs:domain rdf:resource="#FeatureDrift"/>
 </owl:ObjectProperty>
 
@@ -32,36 +81,36 @@
 <owl:AnnotationProperty rdf:about="#scopeNote"/>
 
 <owl:Class rdf:about="#SoftwarePlatform">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000965"/>
 </owl:Class>
 
 <owl:Class rdf:about="#SupportedOffering">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000965"/>
   <owl:disjointWith rdf:resource="#UpstreamProject"/>
 </owl:Class>
 
 <owl:Class rdf:about="#UpstreamProject">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000965"/>
 </owl:Class>
 
 <owl:Class rdf:about="#Capability">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000853"/>
 </owl:Class>
 
 <owl:Class rdf:about="#FeatureDrift">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000853"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A witnessed difference between a supported offering and its upstream project. No individual is asserted until a page states the difference.</rdfs:comment>
   <owl:disjointWith rdf:resource="#RecoveryDrift"/>
 </owl:Class>
 
 <owl:Class rdf:about="#RecoveryDrift">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000853"/>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">recovery drift</rdfs:label>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A failure to recover information from the target site. A run records the miss. No individual is asserted here. This is not a claim that a supported offering differs from its upstream project.</rdfs:comment>
 </owl:Class>
 
 <owl:Class rdf:about="#DataEngine">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000653"/>
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">data engine</rdfs:label>
   <definition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Every data engine the page names: a query engine, a SQL engine, or a pipeline engine that reads or transforms data. One span per engine. Include a name that appears only as link text or a heading. Do not stop after the first engine. Do not return a site-search widget, an analytics tag, or a script identifier.</definition>
   <scopeNote rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Accepted when extraction returns every salient engine and no false positive. On the Cloudera Data Warehouse page this returned Apache Trino, Apache Spark, and Apache Iceberg, and did not return Coveo.</scopeNote>

@@ -3,8 +3,10 @@
 # Authored Manchester, same as hardware-socket.omn. The realized RDF/XML
 # twin is software-platform.owl.
 #
+# Terms are in the SDG namespace. Each class specializes a Common Core
+# Ontologies class, and those classes specialize Basic Formal Ontology.
 # A supported offering is a vendor's packaged component. An upstream
-# project is the open-source project that offering realizes. A capability
+# project is the open-source project that offering is about. A capability
 # is a phrase a page states. Feature drift is a witnessed difference
 # between the offering and the upstream. No drift individual is asserted
 # here: a difference is added only when a page states it.
@@ -12,114 +14,165 @@
 Prefix: owl: <http://www.w3.org/2002/07/owl#>
 Prefix: rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 Prefix: skos: <http://www.w3.org/2004/02/skos/core#>
-Prefix: sw: <https://signals.zndx.org/sdg/software#>
+Prefix: iao: <http://purl.obolibrary.org/obo/IAO_>
+Prefix: bfo: <http://purl.obolibrary.org/obo/BFO_>
+Prefix: cco: <https://www.commoncoreontologies.org/>
+Prefix: sdg: <https://signals.zndx.org/sdg#>
 
 Ontology: <https://signals.zndx.org/sdg/software>
     Annotations: rdfs:label "SDG software platform module"@en
     Annotations: rdfs:seeAlso <https://signals.zndx.org/sdg>
 
-Class: sw:SoftwarePlatform
+# Parents are the CCO and BFO classes these terms specialize. The module
+# names the link. It does not restate the rest of the CCO axioms.
+Class: bfo:0000031
+    Annotations: rdfs:label "generically dependent continuant"@en
+Class: cco:ont00000958
+    Annotations: rdfs:label "information content entity"@en
+    SubClassOf: bfo:0000031
+Class: cco:ont00000965
+    Annotations: rdfs:label "prescriptive information content entity"@en
+    SubClassOf: cco:ont00000958
+Class: cco:ont00000853
+    Annotations: rdfs:label "descriptive information content entity"@en
+    SubClassOf: cco:ont00000958
+Class: cco:ont00000653
+    Annotations: rdfs:label "algorithm"@en
+    SubClassOf: cco:ont00000965
+
+Class: sdg:SoftwarePlatform
     Annotations: rdfs:label "software platform"@en
-Class: sw:SupportedOffering
+    Annotations: iao:0000115 "A body of software that prescribes the processes of a product line. It is information content, not the machines it runs on."@en
+    SubClassOf: cco:ont00000965
+Class: sdg:SupportedOffering
     Annotations: rdfs:label "supported offering"@en
-Class: sw:UpstreamProject
+    Annotations: iao:0000115 "A vendor-packaged software component that prescribes processes and is part of a software platform."@en
+    SubClassOf: cco:ont00000965
+Class: sdg:UpstreamProject
     Annotations: rdfs:label "upstream project"@en
-Class: sw:Capability
+    Annotations: iao:0000115 "An open-source software project that prescribes processes. A supported offering may be about one of these projects. The offering and the project are different information content entities."@en
+    SubClassOf: cco:ont00000965
+Class: sdg:Capability
     Annotations: rdfs:label "capability"@en
-Class: sw:DataEngine
+    Annotations: iao:0000115 "A descriptive information content entity that describes what a supported offering does or requires. It is a phrase a page states, not a process."@en
+    SubClassOf: cco:ont00000853
+Class: sdg:DataEngine
     Annotations: rdfs:label "data engine"@en
+    Annotations: iao:0000115 "An algorithm that reads or transforms data: a query engine, a SQL engine, or a pipeline engine."@en
     Annotations: skos:definition "Every data engine the page names: a query engine, a SQL engine, or a pipeline engine that reads or transforms data. One span per engine. Include a name that appears only as link text or a heading. Do not stop after the first engine. Do not return a site-search widget, an analytics tag, or a script identifier."@en
     Annotations: skos:scopeNote "Accepted when extraction returns every salient engine and no false positive. On the Cloudera Data Warehouse page this returned Apache Trino, Apache Spark, and Apache Iceberg, and did not return Coveo."@en
-Class: sw:FeatureDrift
+    SubClassOf: cco:ont00000653
+Class: sdg:FeatureDrift
     Annotations: rdfs:label "feature drift"@en
     Annotations: rdfs:comment "A witnessed difference between a supported offering and its upstream project. No individual is asserted until a page states the difference."@en
-Class: sw:RecoveryDrift
+    Annotations: iao:0000115 "A description of a difference between a supported offering and the upstream project it is about. No individual is asserted until a page states the difference."@en
+    SubClassOf: cco:ont00000853
+Class: sdg:RecoveryDrift
     Annotations: rdfs:label "recovery drift"@en
     Annotations: rdfs:comment "A failure to recover information from the target site. A run records the miss. No individual is asserted here. This is not a claim that a supported offering differs from its upstream project."@en
+    Annotations: iao:0000115 "A description of a failure to recover information from a target site. A run records the miss. This is not a claim that a supported offering differs from its upstream project."@en
+    SubClassOf: cco:ont00000853
 
-DisjointClasses: sw:SupportedOffering, sw:UpstreamProject
-DisjointClasses: sw:FeatureDrift, sw:RecoveryDrift
+DisjointClasses: sdg:SupportedOffering, sdg:UpstreamProject
+DisjointClasses: sdg:FeatureDrift, sdg:RecoveryDrift
 
-ObjectProperty: sw:offers
+ObjectProperty: bfo:0000051
+    Annotations: rdfs:label "has part"@en
+ObjectProperty: cco:ont00001808
+    Annotations: rdfs:label "is about"@en
+ObjectProperty: cco:ont00001982
+    Annotations: rdfs:label "describes"@en
+
+ObjectProperty: sdg:offers
     Annotations: rdfs:label "offers"@en
-    Domain: sw:SoftwarePlatform
-    Range: sw:SupportedOffering
-ObjectProperty: sw:realizes
-    Annotations: rdfs:label "realizes"@en
-    Domain: sw:SupportedOffering
-    Range: sw:UpstreamProject
-ObjectProperty: sw:states
+    SubPropertyOf: bfo:0000051
+    Domain: sdg:SoftwarePlatform
+    Range: sdg:SupportedOffering
+ObjectProperty: sdg:realizes
+    Annotations: rdfs:label "is about upstream project"@en
+    Annotations: rdfs:comment "The supported offering is about the upstream project. This is not bfo:realizes, which is a realizable entity realized in a process."@en
+    SubPropertyOf: cco:ont00001808
+    Domain: sdg:SupportedOffering
+    Range: sdg:UpstreamProject
+ObjectProperty: sdg:describesOffering
+    Annotations: rdfs:label "describes offering"@en
+    SubPropertyOf: cco:ont00001982
+    Domain: sdg:Capability
+    Range: sdg:SupportedOffering
+ObjectProperty: sdg:states
     Annotations: rdfs:label "states"@en
-    Domain: sw:SupportedOffering
-    Range: sw:Capability
-ObjectProperty: sw:differsBy
+    InverseOf: sdg:describesOffering
+    Domain: sdg:SupportedOffering
+    Range: sdg:Capability
+ObjectProperty: sdg:differsBy
     Annotations: rdfs:label "differs by"@en
-    Domain: sw:FeatureDrift
+    SubPropertyOf: cco:ont00001982
+    Domain: sdg:FeatureDrift
 
-Individual: sw:ClouderaAWC
+Individual: sdg:ClouderaAWC
     Annotations: rdfs:label "Cloudera AWC"@en
-    Types: sw:SoftwarePlatform
-Individual: sw:CDPBase
+    Types: sdg:SoftwarePlatform
+Individual: sdg:CDPBase
     Annotations: rdfs:label "CDP Base"@en
-    Types: sw:SoftwarePlatform
+    Types: sdg:SoftwarePlatform
 
-Individual: sw:ApacheTrino
+Individual: sdg:ApacheTrino
     Annotations: rdfs:label "Apache Trino"@en
-    Types: sw:UpstreamProject
-Individual: sw:ApacheSpark
+    Types: sdg:UpstreamProject
+Individual: sdg:ApacheSpark
     Annotations: rdfs:label "Apache Spark"@en
-    Types: sw:UpstreamProject
-Individual: sw:ApacheIceberg
+    Types: sdg:UpstreamProject
+Individual: sdg:ApacheIceberg
     Annotations: rdfs:label "Apache Iceberg"@en
-    Types: sw:UpstreamProject
-Individual: sw:ApacheImpala
+    Types: sdg:UpstreamProject
+Individual: sdg:ApacheImpala
     Annotations: rdfs:label "Apache Impala"@en
-    Types: sw:UpstreamProject
-Individual: sw:ApacheOzone
+    Types: sdg:UpstreamProject
+Individual: sdg:ApacheOzone
     Annotations: rdfs:label "Apache Ozone"@en
-    Types: sw:UpstreamProject
+    Types: sdg:UpstreamProject
 
-Individual: sw:FederatedSql
+Individual: sdg:FederatedSql
     Annotations: rdfs:label "federated SQL"@en
-    Types: sw:Capability
-Individual: sw:SparkPipelines
+    Types: sdg:Capability
+Individual: sdg:SparkPipelines
     Annotations: rdfs:label "Spark pipelines on Iceberg"@en
-    Types: sw:Capability
-Individual: sw:ExternalModel
+    Types: sdg:Capability
+Individual: sdg:ExternalModel
     Annotations: rdfs:label "model runs outside the cluster"@en
     Annotations: rdfs:comment "The Mistral AI Suite requirements page states that the suite cluster needs no GPUs because the model runs outside the cluster."@en
-    Types: sw:Capability
-Individual: sw:ImpalaHostRecommendation
+    Types: sdg:Capability
+Individual: sdg:ImpalaHostRecommendation
     Annotations: rdfs:label "Impala host recommendation"@en
     Annotations: rdfs:comment "Cloudera's supported Impala page recommends 16 cores and 128 GB. That figure is not an assertion about the upstream Apache Impala release."@en
-    Types: sw:Capability
-Individual: sw:OzoneMasterShape
+    Types: sdg:Capability
+Individual: sdg:OzoneMasterShape
     Annotations: rdfs:label "Ozone master shape"@en
     Annotations: rdfs:comment "Cloudera's supported Ozone page publishes a master row of 2 x 20 cores and 256 GB. That row is not an assertion about the upstream Apache Ozone release."@en
-    Types: sw:Capability
+    Types: sdg:Capability
 
-Individual: sw:DataWarehouseTrino
+Individual: sdg:DataWarehouseTrino
     Annotations: rdfs:label "Cloudera Data Warehouse with Trino"@en
-    Types: sw:SupportedOffering
-    Facts: sw:realizes sw:ApacheTrino, sw:states sw:FederatedSql
-Individual: sw:DataEngineeringSpark
+    Types: sdg:SupportedOffering
+    Facts: sdg:realizes sdg:ApacheTrino, sdg:states sdg:FederatedSql
+Individual: sdg:DataEngineeringSpark
     Annotations: rdfs:label "Cloudera Data Engineering with Spark on Iceberg"@en
-    Types: sw:SupportedOffering
-    Facts: sw:realizes sw:ApacheSpark, sw:realizes sw:ApacheIceberg, sw:states sw:SparkPipelines
-Individual: sw:MistralAISuite
+    Types: sdg:SupportedOffering
+    Facts: sdg:realizes sdg:ApacheSpark, sdg:realizes sdg:ApacheIceberg, sdg:states sdg:SparkPipelines
+Individual: sdg:MistralAISuite
     Annotations: rdfs:label "Mistral AI Suite"@en
-    Types: sw:SupportedOffering
-    Facts: sw:states sw:ExternalModel
-Individual: sw:ClouderaImpala
+    Types: sdg:SupportedOffering
+    Facts: sdg:states sdg:ExternalModel
+Individual: sdg:ClouderaImpala
     Annotations: rdfs:label "Cloudera Impala daemon"@en
-    Types: sw:SupportedOffering
-    Facts: sw:realizes sw:ApacheImpala, sw:states sw:ImpalaHostRecommendation
-Individual: sw:ClouderaOzone
+    Types: sdg:SupportedOffering
+    Facts: sdg:realizes sdg:ApacheImpala, sdg:states sdg:ImpalaHostRecommendation
+Individual: sdg:ClouderaOzone
     Annotations: rdfs:label "Cloudera Ozone"@en
-    Types: sw:SupportedOffering
-    Facts: sw:realizes sw:ApacheOzone, sw:states sw:OzoneMasterShape
+    Types: sdg:SupportedOffering
+    Facts: sdg:realizes sdg:ApacheOzone, sdg:states sdg:OzoneMasterShape
 
-Individual: sw:ClouderaAWC
-    Facts: sw:offers sw:DataWarehouseTrino, sw:offers sw:DataEngineeringSpark, sw:offers sw:MistralAISuite
-Individual: sw:CDPBase
-    Facts: sw:offers sw:ClouderaImpala, sw:offers sw:ClouderaOzone
+Individual: sdg:ClouderaAWC
+    Facts: sdg:offers sdg:DataWarehouseTrino, sdg:offers sdg:DataEngineeringSpark, sdg:offers sdg:MistralAISuite
+Individual: sdg:CDPBase
+    Facts: sdg:offers sdg:ClouderaImpala, sdg:offers sdg:ClouderaOzone
