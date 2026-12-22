@@ -26,6 +26,10 @@ Class: sw:UpstreamProject
     Annotations: rdfs:label "upstream project"@en
 Class: sw:Capability
     Annotations: rdfs:label "capability"@en
+Class: sw:DataEngine
+    Annotations: rdfs:label "data engine"@en
+    Annotations: skos:definition "Every data engine the page names: a query engine, a SQL engine, or a pipeline engine that reads or transforms data. One span per engine. Include a name that appears only as link text or a heading. Do not stop after the first engine. Do not return a site-search widget, an analytics tag, or a script identifier."@en
+    Annotations: skos:scopeNote "Accepted when extraction returns every salient engine and no false positive. On the Cloudera Data Warehouse page this returned Apache Trino, Apache Spark, and Apache Iceberg, and did not return Coveo."@en
 Class: sw:FeatureDrift
     Annotations: rdfs:label "feature drift"@en
     Annotations: rdfs:comment "A witnessed difference between a supported offering and its upstream project. No individual is asserted until a page states the difference."@en
