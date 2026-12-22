@@ -92,7 +92,7 @@
 <owl:ObjectProperty rdf:about="#occupies">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
   <rdfs:domain rdf:resource="#Drive"/>
-  <rdfs:range rdf:resource="#DriveBay"/>
+  <rdfs:range rdf:resource="#Position"/>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="#hasDisk">
@@ -140,7 +140,7 @@
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
 </owl:DatatypeProperty>
 
-<owl:DatatypeProperty rdf:about="#m2Bays">
+<owl:DatatypeProperty rdf:about="#m2Slots">
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
 </owl:DatatypeProperty>
 
@@ -188,7 +188,8 @@
 
 <owl:Class rdf:about="#DriveBay">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000995"/>
+  <rdfs:subClassOf rdf:resource="#Position"/>
+  <owl:disjointWith rdf:resource="#Slot"/>
 </owl:Class>
 
 <owl:Class rdf:about="#Disk">
@@ -435,8 +436,8 @@
   <rdfs:subClassOf rdf:resource="#DriveBay"/>
 </owl:Class>
 
-<owl:Class rdf:about="#M2Bay">
-  <rdfs:subClassOf rdf:resource="#DriveBay"/>
+<owl:Class rdf:about="#M2Slot">
+  <rdfs:subClassOf rdf:resource="#Slot"/>
 </owl:Class>
 
 <owl:Class rdf:about="#NvmeDrive">
@@ -496,7 +497,7 @@
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="#occupies"/>
-      <owl:allValuesFrom rdf:resource="#M2Bay"/>
+      <owl:allValuesFrom rdf:resource="#M2Slot"/>
     </owl:Restriction>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
@@ -544,37 +545,65 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
-      <owl:onProperty rdf:resource="#installedBay"/>
+      <owl:onProperty rdf:resource="#hasDrive"/>
       <owl:allValuesFrom>
         <owl:Class>
-          <owl:oneOf rdf:parseType="Collection">
-            <rdf:Description rdf:about="#CX2275s-nvme-1"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-2"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-3"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-4"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-5"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-6"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-7"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-8"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-9"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-10"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-11"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-12"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-13"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-14"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-15"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-16"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-17"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-18"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-19"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-20"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-21"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-22"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-23"/>
-            <rdf:Description rdf:about="#CX2275s-nvme-24"/>
-            <rdf:Description rdf:about="#CX2275s-m2-1"/>
-            <rdf:Description rdf:about="#CX2275s-m2-2"/>
-          </owl:oneOf>
+          <owl:unionOf rdf:parseType="Collection">
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#NvmeDrive"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#occupies"/>
+                  <owl:allValuesFrom>
+                    <owl:Class>
+                      <owl:oneOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#CX2275s-nvme-1"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-2"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-3"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-4"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-5"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-6"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-7"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-8"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-9"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-10"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-11"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-12"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-13"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-14"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-15"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-16"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-17"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-18"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-19"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-20"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-21"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-22"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-23"/>
+                        <rdf:Description rdf:about="#CX2275s-nvme-24"/>
+                      </owl:oneOf>
+                    </owl:Class>
+                  </owl:allValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#M2Drive"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#occupies"/>
+                  <owl:allValuesFrom>
+                    <owl:Class>
+                      <owl:oneOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#CX2275s-m2-1"/>
+                        <rdf:Description rdf:about="#CX2275s-m2-2"/>
+                      </owl:oneOf>
+                    </owl:Class>
+                  </owl:allValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:unionOf>
         </owl:Class>
       </owl:allValuesFrom>
     </owl:Restriction>
@@ -641,19 +670,47 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
-      <owl:onProperty rdf:resource="#installedBay"/>
+      <owl:onProperty rdf:resource="#hasDrive"/>
       <owl:allValuesFrom>
         <owl:Class>
-          <owl:oneOf rdf:parseType="Collection">
-            <rdf:Description rdf:about="#CX21460s-nvme-1"/>
-            <rdf:Description rdf:about="#CX21460s-nvme-2"/>
-            <rdf:Description rdf:about="#CX21460s-nvme-3"/>
-            <rdf:Description rdf:about="#CX21460s-nvme-4"/>
-            <rdf:Description rdf:about="#CX21460s-nvme-5"/>
-            <rdf:Description rdf:about="#CX21460s-nvme-6"/>
-            <rdf:Description rdf:about="#CX21460s-m2-1"/>
-            <rdf:Description rdf:about="#CX21460s-m2-2"/>
-          </owl:oneOf>
+          <owl:unionOf rdf:parseType="Collection">
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#NvmeDrive"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#occupies"/>
+                  <owl:allValuesFrom>
+                    <owl:Class>
+                      <owl:oneOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#CX21460s-nvme-1"/>
+                        <rdf:Description rdf:about="#CX21460s-nvme-2"/>
+                        <rdf:Description rdf:about="#CX21460s-nvme-3"/>
+                        <rdf:Description rdf:about="#CX21460s-nvme-4"/>
+                        <rdf:Description rdf:about="#CX21460s-nvme-5"/>
+                        <rdf:Description rdf:about="#CX21460s-nvme-6"/>
+                      </owl:oneOf>
+                    </owl:Class>
+                  </owl:allValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#M2Drive"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#occupies"/>
+                  <owl:allValuesFrom>
+                    <owl:Class>
+                      <owl:oneOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#CX21460s-m2-1"/>
+                        <rdf:Description rdf:about="#CX21460s-m2-2"/>
+                      </owl:oneOf>
+                    </owl:Class>
+                  </owl:allValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:unionOf>
         </owl:Class>
       </owl:allValuesFrom>
     </owl:Restriction>
@@ -688,21 +745,67 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
-      <owl:onProperty rdf:resource="#installedBay"/>
+      <owl:onProperty rdf:resource="#hasDrive"/>
       <owl:allValuesFrom>
         <owl:Class>
-          <owl:oneOf rdf:parseType="Collection">
-            <rdf:Description rdf:about="#CX1150s-sata-1"/>
-            <rdf:Description rdf:about="#CX1150s-sata-2"/>
-            <rdf:Description rdf:about="#CX1150s-sata-3"/>
-            <rdf:Description rdf:about="#CX1150s-sata-4"/>
-            <rdf:Description rdf:about="#CX1150s-m2-1"/>
-            <rdf:Description rdf:about="#CX1150s-m2-2"/>
-          </owl:oneOf>
+          <owl:unionOf rdf:parseType="Collection">
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#SataDrive"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#occupies"/>
+                  <owl:allValuesFrom>
+                    <owl:Class>
+                      <owl:oneOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#CX1150s-sata-1"/>
+                        <rdf:Description rdf:about="#CX1150s-sata-2"/>
+                        <rdf:Description rdf:about="#CX1150s-sata-3"/>
+                        <rdf:Description rdf:about="#CX1150s-sata-4"/>
+                      </owl:oneOf>
+                    </owl:Class>
+                  </owl:allValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#M2Drive"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#occupies"/>
+                  <owl:allValuesFrom>
+                    <owl:Class>
+                      <owl:oneOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#CX1150s-m2-1"/>
+                        <rdf:Description rdf:about="#CX1150s-m2-2"/>
+                      </owl:oneOf>
+                    </owl:Class>
+                  </owl:allValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:unionOf>
         </owl:Class>
       </owl:allValuesFrom>
     </owl:Restriction>
   </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Position">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000995"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Slot">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="#Position"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DimmSlot">
+  <rdfs:subClassOf rdf:resource="#Slot"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PcieSlot">
+  <rdfs:subClassOf rdf:resource="#Slot"/>
 </owl:Class>
 
 <owl:NamedIndividual rdf:about="#EPYC9004">
@@ -872,7 +975,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CX2275s-NVMe4-S24-E9</rdfs:label>
   <nvmeBays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</nvmeBays>
   <sataBays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</sataBays>
-  <m2Bays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</m2Bays>
+  <m2Slots rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</m2Slots>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#CX2275s-nvme-1">
@@ -972,11 +1075,11 @@
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#CX2275s-m2-1">
-  <rdf:type rdf:resource="#M2Bay"/>
+  <rdf:type rdf:resource="#M2Slot"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#CX2275s-m2-2">
-  <rdf:type rdf:resource="#M2Bay"/>
+  <rdf:type rdf:resource="#M2Slot"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#CX21460s">
@@ -984,7 +1087,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CX21460s-NVMe4-E9</rdfs:label>
   <nvmeBays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</nvmeBays>
   <sataBays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</sataBays>
-  <m2Bays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</m2Bays>
+  <m2Slots rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</m2Slots>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#CX21460s-nvme-1">
@@ -1012,11 +1115,11 @@
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#CX21460s-m2-1">
-  <rdf:type rdf:resource="#M2Bay"/>
+  <rdf:type rdf:resource="#M2Slot"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#CX21460s-m2-2">
-  <rdf:type rdf:resource="#M2Bay"/>
+  <rdf:type rdf:resource="#M2Slot"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#CX1150s">
@@ -1024,7 +1127,7 @@
   <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CX1150s-S4-X6</rdfs:label>
   <nvmeBays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</nvmeBays>
   <sataBays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</sataBays>
-  <m2Bays rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</m2Bays>
+  <m2Slots rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</m2Slots>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#CX1150s-sata-1">
@@ -1044,11 +1147,11 @@
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#CX1150s-m2-1">
-  <rdf:type rdf:resource="#M2Bay"/>
+  <rdf:type rdf:resource="#M2Slot"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#CX1150s-m2-2">
-  <rdf:type rdf:resource="#M2Bay"/>
+  <rdf:type rdf:resource="#M2Slot"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#core-16">
@@ -1166,6 +1269,48 @@
   <coreCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">112</coreCount>
 </owl:NamedIndividual>
 
+<owl:NamedIndividual rdf:about="#example-dimm-slot">
+  <rdf:type rdf:resource="#DimmSlot"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DIMM slot</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#example-pcie-slot">
+  <rdf:type rdf:resource="#PcieSlot"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PCIe slot</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#M2Slot"/>
+    <rdf:Description rdf:about="#DimmSlot"/>
+    <rdf:Description rdf:about="#PcieSlot"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#CX1150s-sata-1"/>
+    <rdf:Description rdf:about="#CX1150s-sata-2"/>
+    <rdf:Description rdf:about="#CX1150s-sata-3"/>
+    <rdf:Description rdf:about="#CX1150s-sata-4"/>
+    <rdf:Description rdf:about="#CX1150s-m2-1"/>
+    <rdf:Description rdf:about="#CX1150s-m2-2"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#CX21460s-nvme-1"/>
+    <rdf:Description rdf:about="#CX21460s-nvme-2"/>
+    <rdf:Description rdf:about="#CX21460s-nvme-3"/>
+    <rdf:Description rdf:about="#CX21460s-nvme-4"/>
+    <rdf:Description rdf:about="#CX21460s-nvme-5"/>
+    <rdf:Description rdf:about="#CX21460s-nvme-6"/>
+    <rdf:Description rdf:about="#CX21460s-m2-1"/>
+    <rdf:Description rdf:about="#CX21460s-m2-2"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
 <owl:AllDifferent>
   <owl:distinctMembers rdf:parseType="Collection">
     <rdf:Description rdf:about="#CX2275s-nvme-1"/>
@@ -1192,98 +1337,16 @@
     <rdf:Description rdf:about="#CX2275s-nvme-22"/>
     <rdf:Description rdf:about="#CX2275s-nvme-23"/>
     <rdf:Description rdf:about="#CX2275s-nvme-24"/>
-    <rdf:Description rdf:about="#CX21460s-nvme-1"/>
-    <rdf:Description rdf:about="#CX21460s-nvme-2"/>
-    <rdf:Description rdf:about="#CX21460s-nvme-3"/>
-    <rdf:Description rdf:about="#CX21460s-nvme-4"/>
-    <rdf:Description rdf:about="#CX21460s-nvme-5"/>
-    <rdf:Description rdf:about="#CX21460s-nvme-6"/>
-    <rdf:Description rdf:about="#CX1150s-sata-1"/>
-    <rdf:Description rdf:about="#CX1150s-sata-2"/>
-    <rdf:Description rdf:about="#CX1150s-sata-3"/>
-    <rdf:Description rdf:about="#CX1150s-sata-4"/>
     <rdf:Description rdf:about="#CX2275s-m2-1"/>
     <rdf:Description rdf:about="#CX2275s-m2-2"/>
-    <rdf:Description rdf:about="#CX21460s-m2-1"/>
-    <rdf:Description rdf:about="#CX21460s-m2-2"/>
-    <rdf:Description rdf:about="#CX1150s-m2-1"/>
-    <rdf:Description rdf:about="#CX1150s-m2-2"/>
   </owl:distinctMembers>
 </owl:AllDifferent>
-
-<owl:AllDifferent>
-  <owl:distinctMembers rdf:parseType="Collection">
-    <rdf:Description rdf:about="#SP5"/>
-    <rdf:Description rdf:about="#LGA4710"/>
-  </owl:distinctMembers>
-</owl:AllDifferent>
-
-<owl:AllDifferent>
-  <owl:distinctMembers rdf:parseType="Collection">
-    <rdf:Description rdf:about="#bus-4800"/>
-    <rdf:Description rdf:about="#bus-5600"/>
-    <rdf:Description rdf:about="#bus-6000"/>
-    <rdf:Description rdf:about="#bus-6400"/>
-  </owl:distinctMembers>
-</owl:AllDifferent>
-
-<owl:AllDifferent>
-  <owl:distinctMembers rdf:parseType="Collection">
-    <rdf:Description rdf:about="#EPYC9004"/>
-    <rdf:Description rdf:about="#EPYC9005"/>
-    <rdf:Description rdf:about="#Xeon6"/>
-  </owl:distinctMembers>
-</owl:AllDifferent>
-
-<owl:Class>
-  <owl:intersectionOf rdf:parseType="Collection">
-    <rdf:Description rdf:about="#CoreConfiguration"/>
-    <owl:Restriction>
-      <owl:onProperty>
-        <rdf:Description>
-          <owl:inverseOf rdf:resource="#supportsCore"/>
-        </rdf:Description>
-      </owl:onProperty>
-      <owl:someValuesFrom rdf:resource="#EPYC9004"/>
-    </owl:Restriction>
-    <owl:Restriction>
-      <owl:onProperty>
-        <rdf:Description>
-          <owl:inverseOf rdf:resource="#supportsCore"/>
-        </rdf:Description>
-      </owl:onProperty>
-      <owl:someValuesFrom rdf:resource="#EPYC9005"/>
-    </owl:Restriction>
-  </owl:intersectionOf>
-</owl:Class>
-
-<owl:Class>
-  <owl:intersectionOf rdf:parseType="Collection">
-    <rdf:Description rdf:about="#ModuleCapacity"/>
-    <owl:Restriction>
-      <owl:onProperty>
-        <rdf:Description>
-          <owl:inverseOf rdf:resource="#supportsModule"/>
-        </rdf:Description>
-      </owl:onProperty>
-      <owl:someValuesFrom rdf:resource="#EPYC9004"/>
-    </owl:Restriction>
-    <owl:Restriction>
-      <owl:onProperty>
-        <rdf:Description>
-          <owl:inverseOf rdf:resource="#supportsModule"/>
-        </rdf:Description>
-      </owl:onProperty>
-      <owl:someValuesFrom rdf:resource="#EPYC9005"/>
-    </owl:Restriction>
-  </owl:intersectionOf>
-</owl:Class>
 
 <owl:AllDisjointClasses>
   <owl:members rdf:parseType="Collection">
-    <rdf:Description rdf:about="#NvmeBay"/>
-    <rdf:Description rdf:about="#SataBay"/>
-    <rdf:Description rdf:about="#M2Bay"/>
+    <rdf:Description rdf:about="#NvmeDrive"/>
+    <rdf:Description rdf:about="#SataDrive"/>
+    <rdf:Description rdf:about="#M2Drive"/>
   </owl:members>
 </owl:AllDisjointClasses>
 
@@ -1308,11 +1371,79 @@
 
 <owl:AllDisjointClasses>
   <owl:members rdf:parseType="Collection">
-    <rdf:Description rdf:about="#NvmeDrive"/>
-    <rdf:Description rdf:about="#SataDrive"/>
-    <rdf:Description rdf:about="#M2Drive"/>
+    <rdf:Description rdf:about="#NvmeBay"/>
+    <rdf:Description rdf:about="#SataBay"/>
+    <rdf:Description rdf:about="#M2Slot"/>
   </owl:members>
 </owl:AllDisjointClasses>
+
+<owl:Class>
+  <owl:intersectionOf rdf:parseType="Collection">
+    <rdf:Description rdf:about="#ModuleCapacity"/>
+    <owl:Restriction>
+      <owl:onProperty>
+        <rdf:Description>
+          <owl:inverseOf rdf:resource="#supportsModule"/>
+        </rdf:Description>
+      </owl:onProperty>
+      <owl:someValuesFrom rdf:resource="#EPYC9004"/>
+    </owl:Restriction>
+    <owl:Restriction>
+      <owl:onProperty>
+        <rdf:Description>
+          <owl:inverseOf rdf:resource="#supportsModule"/>
+        </rdf:Description>
+      </owl:onProperty>
+      <owl:someValuesFrom rdf:resource="#EPYC9005"/>
+    </owl:Restriction>
+  </owl:intersectionOf>
+</owl:Class>
+
+<owl:Class>
+  <owl:intersectionOf rdf:parseType="Collection">
+    <rdf:Description rdf:about="#CoreConfiguration"/>
+    <owl:Restriction>
+      <owl:onProperty>
+        <rdf:Description>
+          <owl:inverseOf rdf:resource="#supportsCore"/>
+        </rdf:Description>
+      </owl:onProperty>
+      <owl:someValuesFrom rdf:resource="#EPYC9004"/>
+    </owl:Restriction>
+    <owl:Restriction>
+      <owl:onProperty>
+        <rdf:Description>
+          <owl:inverseOf rdf:resource="#supportsCore"/>
+        </rdf:Description>
+      </owl:onProperty>
+      <owl:someValuesFrom rdf:resource="#EPYC9005"/>
+    </owl:Restriction>
+  </owl:intersectionOf>
+</owl:Class>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#EPYC9004"/>
+    <rdf:Description rdf:about="#EPYC9005"/>
+    <rdf:Description rdf:about="#Xeon6"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#bus-4800"/>
+    <rdf:Description rdf:about="#bus-5600"/>
+    <rdf:Description rdf:about="#bus-6000"/>
+    <rdf:Description rdf:about="#bus-6400"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#SP5"/>
+    <rdf:Description rdf:about="#LGA4710"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
 
 <owl:AllDifferent>
   <owl:distinctMembers rdf:parseType="Collection">
@@ -1340,34 +1471,224 @@
     <rdf:Description rdf:about="#CX2275s-nvme-22"/>
     <rdf:Description rdf:about="#CX2275s-nvme-23"/>
     <rdf:Description rdf:about="#CX2275s-nvme-24"/>
-    <rdf:Description rdf:about="#CX2275s-m2-1"/>
-    <rdf:Description rdf:about="#CX2275s-m2-2"/>
-  </owl:distinctMembers>
-</owl:AllDifferent>
-
-<owl:AllDifferent>
-  <owl:distinctMembers rdf:parseType="Collection">
     <rdf:Description rdf:about="#CX21460s-nvme-1"/>
     <rdf:Description rdf:about="#CX21460s-nvme-2"/>
     <rdf:Description rdf:about="#CX21460s-nvme-3"/>
     <rdf:Description rdf:about="#CX21460s-nvme-4"/>
     <rdf:Description rdf:about="#CX21460s-nvme-5"/>
     <rdf:Description rdf:about="#CX21460s-nvme-6"/>
-    <rdf:Description rdf:about="#CX21460s-m2-1"/>
-    <rdf:Description rdf:about="#CX21460s-m2-2"/>
-  </owl:distinctMembers>
-</owl:AllDifferent>
-
-<owl:AllDifferent>
-  <owl:distinctMembers rdf:parseType="Collection">
     <rdf:Description rdf:about="#CX1150s-sata-1"/>
     <rdf:Description rdf:about="#CX1150s-sata-2"/>
     <rdf:Description rdf:about="#CX1150s-sata-3"/>
     <rdf:Description rdf:about="#CX1150s-sata-4"/>
+    <rdf:Description rdf:about="#CX2275s-m2-1"/>
+    <rdf:Description rdf:about="#CX2275s-m2-2"/>
+    <rdf:Description rdf:about="#CX21460s-m2-1"/>
+    <rdf:Description rdf:about="#CX21460s-m2-2"/>
     <rdf:Description rdf:about="#CX1150s-m2-1"/>
     <rdf:Description rdf:about="#CX1150s-m2-2"/>
   </owl:distinctMembers>
 </owl:AllDifferent>
+
+<rdf:Description>
+  <rdf:first rdf:resource="#CX1150s-sata-1"/>
+  <rdf:rest>
+    <rdf:Description>
+      <rdf:first rdf:resource="#CX1150s-sata-2"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#CX1150s-sata-3"/>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first rdf:resource="#CX1150s-sata-4"/>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first rdf:resource="#CX1150s-m2-1"/>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="#CX1150s-m2-2"/>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </rdf:rest>
+</rdf:Description>
+
+<rdf:Description>
+  <rdf:first rdf:resource="#CX21460s-nvme-1"/>
+  <rdf:rest>
+    <rdf:Description>
+      <rdf:first rdf:resource="#CX21460s-nvme-2"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#CX21460s-nvme-3"/>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first rdf:resource="#CX21460s-nvme-4"/>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first rdf:resource="#CX21460s-nvme-5"/>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="#CX21460s-nvme-6"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first rdf:resource="#CX21460s-m2-1"/>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="#CX21460s-m2-2"/>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </rdf:rest>
+</rdf:Description>
+
+<rdf:Description>
+  <rdf:first rdf:resource="#CX2275s-nvme-1"/>
+  <rdf:rest>
+    <rdf:Description>
+      <rdf:first rdf:resource="#CX2275s-nvme-2"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#CX2275s-nvme-3"/>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first rdf:resource="#CX2275s-nvme-4"/>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first rdf:resource="#CX2275s-nvme-5"/>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="#CX2275s-nvme-6"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first rdf:resource="#CX2275s-nvme-7"/>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="#CX2275s-nvme-8"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first rdf:resource="#CX2275s-nvme-9"/>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:first rdf:resource="#CX2275s-nvme-10"/>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="#CX2275s-nvme-11"/>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="#CX2275s-nvme-12"/>
+                                              <rdf:rest>
+                                                <rdf:Description>
+                                                  <rdf:first rdf:resource="#CX2275s-nvme-13"/>
+                                                  <rdf:rest>
+                                                    <rdf:Description>
+                                                      <rdf:first rdf:resource="#CX2275s-nvme-14"/>
+                                                      <rdf:rest>
+                                                        <rdf:Description>
+                                                          <rdf:first rdf:resource="#CX2275s-nvme-15"/>
+                                                          <rdf:rest>
+                                                            <rdf:Description>
+                                                              <rdf:first rdf:resource="#CX2275s-nvme-16"/>
+                                                              <rdf:rest>
+                                                                <rdf:Description>
+                                                                  <rdf:first rdf:resource="#CX2275s-nvme-17"/>
+                                                                  <rdf:rest>
+                                                                    <rdf:Description>
+                                                                      <rdf:first rdf:resource="#CX2275s-nvme-18"/>
+                                                                      <rdf:rest>
+                                                                        <rdf:Description>
+                                                                          <rdf:first rdf:resource="#CX2275s-nvme-19"/>
+                                                                          <rdf:rest>
+                                                                            <rdf:Description>
+                                                                              <rdf:first rdf:resource="#CX2275s-nvme-20"/>
+                                                                              <rdf:rest>
+                                                                                <rdf:Description>
+                                                                                  <rdf:first rdf:resource="#CX2275s-nvme-21"/>
+                                                                                  <rdf:rest>
+                                                                                    <rdf:Description>
+                                                                                      <rdf:first rdf:resource="#CX2275s-nvme-22"/>
+                                                                                      <rdf:rest>
+                                                                                        <rdf:Description>
+                                                                                          <rdf:first rdf:resource="#CX2275s-nvme-23"/>
+                                                                                          <rdf:rest>
+                                                                                            <rdf:Description>
+                                                                                              <rdf:first rdf:resource="#CX2275s-nvme-24"/>
+                                                                                              <rdf:rest>
+                                                                                                <rdf:Description>
+                                                                                                  <rdf:first rdf:resource="#CX2275s-m2-1"/>
+                                                                                                  <rdf:rest>
+                                                                                                    <rdf:Description>
+                                                                                                      <rdf:first rdf:resource="#CX2275s-m2-2"/>
+                                                                                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                                                                    </rdf:Description>
+                                                                                                  </rdf:rest>
+                                                                                                </rdf:Description>
+                                                                                              </rdf:rest>
+                                                                                            </rdf:Description>
+                                                                                          </rdf:rest>
+                                                                                        </rdf:Description>
+                                                                                      </rdf:rest>
+                                                                                    </rdf:Description>
+                                                                                  </rdf:rest>
+                                                                                </rdf:Description>
+                                                                              </rdf:rest>
+                                                                            </rdf:Description>
+                                                                          </rdf:rest>
+                                                                        </rdf:Description>
+                                                                      </rdf:rest>
+                                                                    </rdf:Description>
+                                                                  </rdf:rest>
+                                                                </rdf:Description>
+                                                              </rdf:rest>
+                                                            </rdf:Description>
+                                                          </rdf:rest>
+                                                        </rdf:Description>
+                                                      </rdf:rest>
+                                                    </rdf:Description>
+                                                  </rdf:rest>
+                                                </rdf:Description>
+                                              </rdf:rest>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </rdf:rest>
+</rdf:Description>
 
 
 </rdf:RDF>

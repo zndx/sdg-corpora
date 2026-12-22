@@ -108,22 +108,40 @@ Class: hw:Xeon6Host
     EquivalentTo: hw:Server and (hw:hasProcessorClass value hw:Xeon6)
     SubClassOf: hw:hasSocket only ({hw:LGA4710}), hw:hasModule only (hw:hasBusSpeed only ({hw:bus-5600}))
 
-# A bay is the socket in the chassis. A drive is the device that occupies one
-# bay. A disk is the published capacity of that drive. The counts are the
-# printed bay counts, not a title that disagrees with the body.
+# A bay is a hot-swap drive receptacle. A slot is a different connector on
+# the board. M.2 is a slot. A DIMM socket and a PCIe slot are slots too.
+# None of those is a drive bay. A disk is the published capacity of a drive.
+Class: hw:Position
+    Annotations: rdfs:label "chassis position"@en
+    SubClassOf: cco:ont00000995
 Class: hw:DriveBay
     Annotations: rdfs:label "drive bay"@en
-    SubClassOf: cco:ont00000995
+    Annotations: rdfs:comment "A hot-swap 2.5 inch or 3.5 inch receptacle."@en
+    SubClassOf: hw:Position
+Class: hw:Slot
+    Annotations: rdfs:label "slot"@en
+    Annotations: rdfs:comment "A connector on the board. It is not a hot-swap drive bay."@en
+    SubClassOf: hw:Position
+DisjointClasses: hw:DriveBay, hw:Slot
 Class: hw:NvmeBay
     Annotations: rdfs:label "NVMe bay"@en
     SubClassOf: hw:DriveBay
 Class: hw:SataBay
     Annotations: rdfs:label "SATA bay"@en
     SubClassOf: hw:DriveBay
-Class: hw:M2Bay
-    Annotations: rdfs:label "M.2 bay"@en
-    SubClassOf: hw:DriveBay
-DisjointClasses: hw:NvmeBay, hw:SataBay, hw:M2Bay
+Class: hw:M2Slot
+    Annotations: rdfs:label "M.2 slot"@en
+    SubClassOf: hw:Slot
+Class: hw:DimmSlot
+    Annotations: rdfs:label "DIMM slot"@en
+    Annotations: rdfs:comment "A DDR5 DIMM socket. CX2275s-NVMe4-S24-E9 prints 24 of them. This is not an M.2 slot."@en
+    SubClassOf: hw:Slot
+Class: hw:PcieSlot
+    Annotations: rdfs:label "PCIe slot"@en
+    Annotations: rdfs:comment "A PCIe expansion slot. G4101-01 prints 6 full-height x16 slots. This is not an M.2 slot and not a drive bay."@en
+    SubClassOf: hw:Slot
+DisjointClasses: hw:NvmeBay, hw:SataBay
+DisjointClasses: hw:M2Slot, hw:DimmSlot, hw:PcieSlot
 
 Class: hw:Drive
     Annotations: rdfs:label "drive"@en
@@ -136,7 +154,7 @@ Class: hw:SataDrive
     SubClassOf: hw:Drive, hw:occupies only hw:SataBay, hw:hasDisk only ({hw:disk-8tb, hw:disk-10tb, hw:disk-12tb, hw:disk-16tb, hw:disk-20tb, hw:disk-24tb})
 Class: hw:M2Drive
     Annotations: rdfs:label "M.2 drive"@en
-    SubClassOf: hw:Drive, hw:occupies only hw:M2Bay, hw:hasDisk only ({hw:disk-480gb, hw:disk-960gb, hw:disk-1920gb, hw:disk-3840gb})
+    SubClassOf: hw:Drive, hw:occupies only hw:M2Slot, hw:hasDisk only ({hw:disk-480gb, hw:disk-960gb, hw:disk-1920gb, hw:disk-3840gb})
 DisjointClasses: hw:NvmeDrive, hw:SataDrive, hw:M2Drive
 
 Class: hw:Disk
@@ -162,7 +180,7 @@ ObjectProperty: hw:occupies
     Annotations: rdfs:label "occupies"@en
     Characteristics: InverseFunctional
     Domain: hw:Drive
-    Range: hw:DriveBay
+    Range: hw:Position
 ObjectProperty: hw:hasDisk
     Annotations: rdfs:label "has disk"@en
     Domain: hw:Drive
@@ -174,17 +192,17 @@ ObjectProperty: hw:installedBay
     SubPropertyChain: hw:hasDrive o hw:occupies
 
 Class: hw:CX2275sHost
-    Annotations: rdfs:comment "CX2275s-NVMe4-S24-E9 prints 24x 2.5 inch NVMe and 2x M.2. The menu is 1.92, 3.84, 7.68, or 15.36 TB, and M.2 at 480, 960, 1920, or 3840 GB."@en
+    Annotations: rdfs:comment "CX2275s-NVMe4-S24-E9 prints 24 2.5 inch NVMe bays and 2 M.2 slots. The NVMe menu is 1.92, 3.84, 7.68, or 15.36 TB. The M.2 menu is 480, 960, 1920, or 3840 GB."@en
     EquivalentTo: hw:Server and (hw:hasChassis value hw:CX2275s)
-    SubClassOf: hw:hasDrive only (hw:NvmeDrive or hw:M2Drive), hw:installedBay only ({hw:CX2275s-nvme-1, hw:CX2275s-nvme-2, hw:CX2275s-nvme-3, hw:CX2275s-nvme-4, hw:CX2275s-nvme-5, hw:CX2275s-nvme-6, hw:CX2275s-nvme-7, hw:CX2275s-nvme-8, hw:CX2275s-nvme-9, hw:CX2275s-nvme-10, hw:CX2275s-nvme-11, hw:CX2275s-nvme-12, hw:CX2275s-nvme-13, hw:CX2275s-nvme-14, hw:CX2275s-nvme-15, hw:CX2275s-nvme-16, hw:CX2275s-nvme-17, hw:CX2275s-nvme-18, hw:CX2275s-nvme-19, hw:CX2275s-nvme-20, hw:CX2275s-nvme-21, hw:CX2275s-nvme-22, hw:CX2275s-nvme-23, hw:CX2275s-nvme-24, hw:CX2275s-m2-1, hw:CX2275s-m2-2})
+    SubClassOf: hw:hasDrive only ((hw:NvmeDrive and (hw:occupies only ({hw:CX2275s-nvme-1, hw:CX2275s-nvme-2, hw:CX2275s-nvme-3, hw:CX2275s-nvme-4, hw:CX2275s-nvme-5, hw:CX2275s-nvme-6, hw:CX2275s-nvme-7, hw:CX2275s-nvme-8, hw:CX2275s-nvme-9, hw:CX2275s-nvme-10, hw:CX2275s-nvme-11, hw:CX2275s-nvme-12, hw:CX2275s-nvme-13, hw:CX2275s-nvme-14, hw:CX2275s-nvme-15, hw:CX2275s-nvme-16, hw:CX2275s-nvme-17, hw:CX2275s-nvme-18, hw:CX2275s-nvme-19, hw:CX2275s-nvme-20, hw:CX2275s-nvme-21, hw:CX2275s-nvme-22, hw:CX2275s-nvme-23, hw:CX2275s-nvme-24}))) or (hw:M2Drive and (hw:occupies only ({hw:CX2275s-m2-1, hw:CX2275s-m2-2}))))
 Class: hw:CX21460sHost
-    Annotations: rdfs:comment "CX21460s-NVMe4-E9 prints 6x 2.5 inch NVMe and 2x M.2 per node. The M.2 menu is 480 or 960 GB. 1920 GB is published on the other chassis, not this one."@en
+    Annotations: rdfs:comment "CX21460s-NVMe4-E9 prints 6 2.5 inch NVMe bays and 2 M.2 slots per node. The M.2 menu is 480 or 960 GB. 1920 GB is published for other M.2 slots, not these."@en
     EquivalentTo: hw:Server and (hw:hasChassis value hw:CX21460s)
-    SubClassOf: hw:hasDrive only ((hw:NvmeDrive and (hw:hasDisk only ({hw:disk-1-92tb, hw:disk-3-84tb, hw:disk-7-68tb, hw:disk-15-36tb}))) or (hw:M2Drive and (hw:hasDisk only ({hw:disk-480gb, hw:disk-960gb})))), hw:installedBay only ({hw:CX21460s-nvme-1, hw:CX21460s-nvme-2, hw:CX21460s-nvme-3, hw:CX21460s-nvme-4, hw:CX21460s-nvme-5, hw:CX21460s-nvme-6, hw:CX21460s-m2-1, hw:CX21460s-m2-2})
+    SubClassOf: hw:hasDrive only ((hw:NvmeDrive and (hw:hasDisk only ({hw:disk-1-92tb, hw:disk-3-84tb, hw:disk-7-68tb, hw:disk-15-36tb})) and (hw:occupies only ({hw:CX21460s-nvme-1, hw:CX21460s-nvme-2, hw:CX21460s-nvme-3, hw:CX21460s-nvme-4, hw:CX21460s-nvme-5, hw:CX21460s-nvme-6}))) or (hw:M2Drive and (hw:hasDisk only ({hw:disk-480gb, hw:disk-960gb})) and (hw:occupies only ({hw:CX21460s-m2-1, hw:CX21460s-m2-2}))))
 Class: hw:CX1150sHost
-    Annotations: rdfs:comment "CX1150s-S4-X6 prints 4x 3.5 inch hot-swap SATA. The menu adds two M.2 bays at 480, 960, 1920, or 3840 GB, and SATA disks at 8, 10, 12, 16, 20, or 24 TB."@en
+    Annotations: rdfs:comment "CX1150s-S4-X6 prints 4 3.5 inch hot-swap SATA bays and 2 M.2 slots. SATA disks are 8, 10, 12, 16, 20, or 24 TB. M.2 disks are 480, 960, 1920, or 3840 GB."@en
     EquivalentTo: hw:Server and (hw:hasChassis value hw:CX1150s)
-    SubClassOf: hw:hasDrive only (hw:SataDrive or hw:M2Drive), hw:installedBay only ({hw:CX1150s-sata-1, hw:CX1150s-sata-2, hw:CX1150s-sata-3, hw:CX1150s-sata-4, hw:CX1150s-m2-1, hw:CX1150s-m2-2})
+    SubClassOf: hw:hasDrive only ((hw:SataDrive and (hw:occupies only ({hw:CX1150s-sata-1, hw:CX1150s-sata-2, hw:CX1150s-sata-3, hw:CX1150s-sata-4}))) or (hw:M2Drive and (hw:occupies only ({hw:CX1150s-m2-1, hw:CX1150s-m2-2}))))
 
 DataProperty: hw:coreCount
     Range: xsd:integer
@@ -237,9 +255,9 @@ DataProperty: hw:nvmeBays
 DataProperty: hw:sataBays
     Range: xsd:integer
     Annotations: rdfs:label "SATA bays"@en
-DataProperty: hw:m2Bays
+DataProperty: hw:m2Slots
     Range: xsd:integer
-    Annotations: rdfs:label "M.2 bays"@en
+    Annotations: rdfs:label "M.2 slots"@en
 DataProperty: hw:driveTerabytes
     Range: xsd:decimal
     Annotations: rdfs:label "drive terabytes"@en
@@ -366,15 +384,23 @@ DifferentIndividuals: hw:disk-1-92tb, hw:disk-3-84tb, hw:disk-7-68tb, hw:disk-15
 Individual: hw:CX2275s
     Types: hw:ChassisModel
     Annotations: rdfs:label "CX2275s-NVMe4-S24-E9"@en
-    Facts: hw:nvmeBays 24, hw:sataBays 0, hw:m2Bays 2
+    Facts: hw:nvmeBays 24, hw:sataBays 0, hw:m2Slots 2
 Individual: hw:CX21460s
     Types: hw:ChassisModel
     Annotations: rdfs:label "CX21460s-NVMe4-E9"@en
-    Facts: hw:nvmeBays 6, hw:sataBays 0, hw:m2Bays 2
+    Facts: hw:nvmeBays 6, hw:sataBays 0, hw:m2Slots 2
 Individual: hw:CX1150s
     Types: hw:ChassisModel
     Annotations: rdfs:label "CX1150s-S4-X6"@en
-    Facts: hw:nvmeBays 0, hw:sataBays 4, hw:m2Bays 2
+    Facts: hw:nvmeBays 0, hw:sataBays 4, hw:m2Slots 2
+Individual: hw:example-dimm-slot
+    Types: hw:DimmSlot
+    Annotations: rdfs:label "DIMM slot"@en
+    Annotations: rdfs:comment "A DDR5 DIMM socket, the kind CX2275s-NVMe4-S24-E9 prints 24 of. Not an M.2 slot."@en
+Individual: hw:example-pcie-slot
+    Types: hw:PcieSlot
+    Annotations: rdfs:label "PCIe slot"@en
+    Annotations: rdfs:comment "A full-height x16 slot, the kind G4101-01 prints six of. Not an M.2 slot and not a drive bay."@en
 Individual: hw:CX2275s-nvme-1
     Types: hw:NvmeBay
     Annotations: rdfs:label "CX2275s nvme bay 1"@en
@@ -448,11 +474,11 @@ Individual: hw:CX2275s-nvme-24
     Types: hw:NvmeBay
     Annotations: rdfs:label "CX2275s nvme bay 24"@en
 Individual: hw:CX2275s-m2-1
-    Types: hw:M2Bay
-    Annotations: rdfs:label "CX2275s m2 bay 1"@en
+    Types: hw:M2Slot
+    Annotations: rdfs:label "CX2275s m2 slot 1"@en
 Individual: hw:CX2275s-m2-2
-    Types: hw:M2Bay
-    Annotations: rdfs:label "CX2275s m2 bay 2"@en
+    Types: hw:M2Slot
+    Annotations: rdfs:label "CX2275s m2 slot 2"@en
 Individual: hw:CX21460s-nvme-1
     Types: hw:NvmeBay
     Annotations: rdfs:label "CX21460s nvme bay 1"@en
@@ -472,11 +498,11 @@ Individual: hw:CX21460s-nvme-6
     Types: hw:NvmeBay
     Annotations: rdfs:label "CX21460s nvme bay 6"@en
 Individual: hw:CX21460s-m2-1
-    Types: hw:M2Bay
-    Annotations: rdfs:label "CX21460s m2 bay 1"@en
+    Types: hw:M2Slot
+    Annotations: rdfs:label "CX21460s m2 slot 1"@en
 Individual: hw:CX21460s-m2-2
-    Types: hw:M2Bay
-    Annotations: rdfs:label "CX21460s m2 bay 2"@en
+    Types: hw:M2Slot
+    Annotations: rdfs:label "CX21460s m2 slot 2"@en
 Individual: hw:CX1150s-sata-1
     Types: hw:SataBay
     Annotations: rdfs:label "CX1150s sata bay 1"@en
@@ -490,11 +516,11 @@ Individual: hw:CX1150s-sata-4
     Types: hw:SataBay
     Annotations: rdfs:label "CX1150s sata bay 4"@en
 Individual: hw:CX1150s-m2-1
-    Types: hw:M2Bay
-    Annotations: rdfs:label "CX1150s m2 bay 1"@en
+    Types: hw:M2Slot
+    Annotations: rdfs:label "CX1150s m2 slot 1"@en
 Individual: hw:CX1150s-m2-2
-    Types: hw:M2Bay
-    Annotations: rdfs:label "CX1150s m2 bay 2"@en
+    Types: hw:M2Slot
+    Annotations: rdfs:label "CX1150s m2 slot 2"@en
 DifferentIndividuals: hw:CX2275s-nvme-1, hw:CX2275s-nvme-2, hw:CX2275s-nvme-3, hw:CX2275s-nvme-4, hw:CX2275s-nvme-5, hw:CX2275s-nvme-6, hw:CX2275s-nvme-7, hw:CX2275s-nvme-8, hw:CX2275s-nvme-9, hw:CX2275s-nvme-10, hw:CX2275s-nvme-11, hw:CX2275s-nvme-12, hw:CX2275s-nvme-13, hw:CX2275s-nvme-14, hw:CX2275s-nvme-15, hw:CX2275s-nvme-16, hw:CX2275s-nvme-17, hw:CX2275s-nvme-18, hw:CX2275s-nvme-19, hw:CX2275s-nvme-20, hw:CX2275s-nvme-21, hw:CX2275s-nvme-22, hw:CX2275s-nvme-23, hw:CX2275s-nvme-24, hw:CX2275s-m2-1, hw:CX2275s-m2-2
 DifferentIndividuals: hw:CX21460s-nvme-1, hw:CX21460s-nvme-2, hw:CX21460s-nvme-3, hw:CX21460s-nvme-4, hw:CX21460s-nvme-5, hw:CX21460s-nvme-6, hw:CX21460s-m2-1, hw:CX21460s-m2-2
 DifferentIndividuals: hw:CX1150s-sata-1, hw:CX1150s-sata-2, hw:CX1150s-sata-3, hw:CX1150s-sata-4, hw:CX1150s-m2-1, hw:CX1150s-m2-2
