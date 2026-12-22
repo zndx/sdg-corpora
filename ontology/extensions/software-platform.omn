@@ -33,8 +33,12 @@ Class: sw:DataEngine
 Class: sw:FeatureDrift
     Annotations: rdfs:label "feature drift"@en
     Annotations: rdfs:comment "A witnessed difference between a supported offering and its upstream project. No individual is asserted until a page states the difference."@en
+Class: sw:RecoveryDrift
+    Annotations: rdfs:label "recovery drift"@en
+    Annotations: rdfs:comment "A failure to recover information from the target site. A run records the miss. No individual is asserted here. This is not a claim that a supported offering differs from its upstream project."@en
 
 DisjointClasses: sw:SupportedOffering, sw:UpstreamProject
+DisjointClasses: sw:FeatureDrift, sw:RecoveryDrift
 
 ObjectProperty: sw:offers
     Annotations: rdfs:label "offers"@en
