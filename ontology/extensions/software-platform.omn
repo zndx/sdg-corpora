@@ -1,0 +1,117 @@
+# Software platform module.
+#
+# Authored Manchester, same as hardware-socket.omn. The realized RDF/XML
+# twin is software-platform.owl.
+#
+# A supported offering is a vendor's packaged component. An upstream
+# project is the open-source project that offering realizes. A capability
+# is a phrase a page states. Feature drift is a witnessed difference
+# between the offering and the upstream. No drift individual is asserted
+# here: a difference is added only when a page states it.
+
+Prefix: owl: <http://www.w3.org/2002/07/owl#>
+Prefix: rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+Prefix: skos: <http://www.w3.org/2004/02/skos/core#>
+Prefix: sw: <https://signals.zndx.org/sdg/software#>
+
+Ontology: <https://signals.zndx.org/sdg/software>
+    Annotations: rdfs:label "SDG software platform module"@en
+    Annotations: rdfs:seeAlso <https://signals.zndx.org/sdg>
+
+Class: sw:SoftwarePlatform
+    Annotations: rdfs:label "software platform"@en
+Class: sw:SupportedOffering
+    Annotations: rdfs:label "supported offering"@en
+Class: sw:UpstreamProject
+    Annotations: rdfs:label "upstream project"@en
+Class: sw:Capability
+    Annotations: rdfs:label "capability"@en
+Class: sw:FeatureDrift
+    Annotations: rdfs:label "feature drift"@en
+    Annotations: rdfs:comment "A witnessed difference between a supported offering and its upstream project. No individual is asserted until a page states the difference."@en
+
+DisjointClasses: sw:SupportedOffering, sw:UpstreamProject
+
+ObjectProperty: sw:offers
+    Annotations: rdfs:label "offers"@en
+    Domain: sw:SoftwarePlatform
+    Range: sw:SupportedOffering
+ObjectProperty: sw:realizes
+    Annotations: rdfs:label "realizes"@en
+    Domain: sw:SupportedOffering
+    Range: sw:UpstreamProject
+ObjectProperty: sw:states
+    Annotations: rdfs:label "states"@en
+    Domain: sw:SupportedOffering
+    Range: sw:Capability
+ObjectProperty: sw:differsBy
+    Annotations: rdfs:label "differs by"@en
+    Domain: sw:FeatureDrift
+
+Individual: sw:ClouderaAWC
+    Annotations: rdfs:label "Cloudera AWC"@en
+    Types: sw:SoftwarePlatform
+Individual: sw:CDPBase
+    Annotations: rdfs:label "CDP Base"@en
+    Types: sw:SoftwarePlatform
+
+Individual: sw:ApacheTrino
+    Annotations: rdfs:label "Apache Trino"@en
+    Types: sw:UpstreamProject
+Individual: sw:ApacheSpark
+    Annotations: rdfs:label "Apache Spark"@en
+    Types: sw:UpstreamProject
+Individual: sw:ApacheIceberg
+    Annotations: rdfs:label "Apache Iceberg"@en
+    Types: sw:UpstreamProject
+Individual: sw:ApacheImpala
+    Annotations: rdfs:label "Apache Impala"@en
+    Types: sw:UpstreamProject
+Individual: sw:ApacheOzone
+    Annotations: rdfs:label "Apache Ozone"@en
+    Types: sw:UpstreamProject
+
+Individual: sw:FederatedSql
+    Annotations: rdfs:label "federated SQL"@en
+    Types: sw:Capability
+Individual: sw:SparkPipelines
+    Annotations: rdfs:label "Spark pipelines on Iceberg"@en
+    Types: sw:Capability
+Individual: sw:ExternalModel
+    Annotations: rdfs:label "model runs outside the cluster"@en
+    Annotations: rdfs:comment "The Mistral AI Suite requirements page states that the suite cluster needs no GPUs because the model runs outside the cluster."@en
+    Types: sw:Capability
+Individual: sw:ImpalaHostRecommendation
+    Annotations: rdfs:label "Impala host recommendation"@en
+    Annotations: rdfs:comment "Cloudera's supported Impala page recommends 16 cores and 128 GB. That figure is not an assertion about the upstream Apache Impala release."@en
+    Types: sw:Capability
+Individual: sw:OzoneMasterShape
+    Annotations: rdfs:label "Ozone master shape"@en
+    Annotations: rdfs:comment "Cloudera's supported Ozone page publishes a master row of 2 x 20 cores and 256 GB. That row is not an assertion about the upstream Apache Ozone release."@en
+    Types: sw:Capability
+
+Individual: sw:DataWarehouseTrino
+    Annotations: rdfs:label "Cloudera Data Warehouse with Trino"@en
+    Types: sw:SupportedOffering
+    Facts: sw:realizes sw:ApacheTrino, sw:states sw:FederatedSql
+Individual: sw:DataEngineeringSpark
+    Annotations: rdfs:label "Cloudera Data Engineering with Spark on Iceberg"@en
+    Types: sw:SupportedOffering
+    Facts: sw:realizes sw:ApacheSpark, sw:realizes sw:ApacheIceberg, sw:states sw:SparkPipelines
+Individual: sw:MistralAISuite
+    Annotations: rdfs:label "Mistral AI Suite"@en
+    Types: sw:SupportedOffering
+    Facts: sw:states sw:ExternalModel
+Individual: sw:ClouderaImpala
+    Annotations: rdfs:label "Cloudera Impala daemon"@en
+    Types: sw:SupportedOffering
+    Facts: sw:realizes sw:ApacheImpala, sw:states sw:ImpalaHostRecommendation
+Individual: sw:ClouderaOzone
+    Annotations: rdfs:label "Cloudera Ozone"@en
+    Types: sw:SupportedOffering
+    Facts: sw:realizes sw:ApacheOzone, sw:states sw:OzoneMasterShape
+
+Individual: sw:ClouderaAWC
+    Facts: sw:offers sw:DataWarehouseTrino, sw:offers sw:DataEngineeringSpark, sw:offers sw:MistralAISuite
+Individual: sw:CDPBase
+    Facts: sw:offers sw:ClouderaImpala, sw:offers sw:ClouderaOzone

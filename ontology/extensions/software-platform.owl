@@ -1,0 +1,156 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="https://signals.zndx.org/sdg/software"
+         xmlns="https://signals.zndx.org/sdg/software#">
+
+<owl:Ontology rdf:about="https://signals.zndx.org/sdg/software"/>
+
+<owl:ObjectProperty rdf:about="#offers">
+  <rdfs:domain rdf:resource="#SoftwarePlatform"/>
+  <rdfs:range rdf:resource="#SupportedOffering"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#realizes">
+  <rdfs:domain rdf:resource="#SupportedOffering"/>
+  <rdfs:range rdf:resource="#UpstreamProject"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#states">
+  <rdfs:domain rdf:resource="#SupportedOffering"/>
+  <rdfs:range rdf:resource="#Capability"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#differsBy">
+  <rdfs:domain rdf:resource="#FeatureDrift"/>
+</owl:ObjectProperty>
+
+<owl:Class rdf:about="#SoftwarePlatform">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SupportedOffering">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="#UpstreamProject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#UpstreamProject">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Capability">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FeatureDrift">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A witnessed difference between a supported offering and its upstream project. No individual is asserted until a page states the difference.</rdfs:comment>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#ClouderaAWC">
+  <rdf:type rdf:resource="#SoftwarePlatform"/>
+  <offers rdf:resource="#MistralAISuite"/>
+  <offers rdf:resource="#DataWarehouseTrino"/>
+  <offers rdf:resource="#DataEngineeringSpark"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloudera AWC</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CDPBase">
+  <rdf:type rdf:resource="#SoftwarePlatform"/>
+  <offers rdf:resource="#ClouderaImpala"/>
+  <offers rdf:resource="#ClouderaOzone"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CDP Base</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ApacheTrino">
+  <rdf:type rdf:resource="#UpstreamProject"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Apache Trino</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ApacheSpark">
+  <rdf:type rdf:resource="#UpstreamProject"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Apache Spark</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ApacheIceberg">
+  <rdf:type rdf:resource="#UpstreamProject"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Apache Iceberg</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ApacheImpala">
+  <rdf:type rdf:resource="#UpstreamProject"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Apache Impala</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ApacheOzone">
+  <rdf:type rdf:resource="#UpstreamProject"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Apache Ozone</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FederatedSql">
+  <rdf:type rdf:resource="#Capability"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">federated SQL</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SparkPipelines">
+  <rdf:type rdf:resource="#Capability"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Spark pipelines on Iceberg</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ExternalModel">
+  <rdf:type rdf:resource="#Capability"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">model runs outside the cluster</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Mistral AI Suite requirements page states that the suite cluster needs no GPUs because the model runs outside the cluster.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ImpalaHostRecommendation">
+  <rdf:type rdf:resource="#Capability"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Impala host recommendation</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloudera's supported Impala page recommends 16 cores and 128 GB. That figure is not an assertion about the upstream Apache Impala release.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OzoneMasterShape">
+  <rdf:type rdf:resource="#Capability"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ozone master shape</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloudera's supported Ozone page publishes a master row of 2 x 20 cores and 256 GB. That row is not an assertion about the upstream Apache Ozone release.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataWarehouseTrino">
+  <rdf:type rdf:resource="#SupportedOffering"/>
+  <realizes rdf:resource="#ApacheTrino"/>
+  <states rdf:resource="#FederatedSql"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloudera Data Warehouse with Trino</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataEngineeringSpark">
+  <rdf:type rdf:resource="#SupportedOffering"/>
+  <realizes rdf:resource="#ApacheSpark"/>
+  <realizes rdf:resource="#ApacheIceberg"/>
+  <states rdf:resource="#SparkPipelines"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloudera Data Engineering with Spark on Iceberg</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MistralAISuite">
+  <rdf:type rdf:resource="#SupportedOffering"/>
+  <states rdf:resource="#ExternalModel"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mistral AI Suite</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ClouderaImpala">
+  <rdf:type rdf:resource="#SupportedOffering"/>
+  <realizes rdf:resource="#ApacheImpala"/>
+  <states rdf:resource="#ImpalaHostRecommendation"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloudera Impala daemon</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ClouderaOzone">
+  <rdf:type rdf:resource="#SupportedOffering"/>
+  <realizes rdf:resource="#ApacheOzone"/>
+  <states rdf:resource="#OzoneMasterShape"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloudera Ozone</rdfs:label>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>
