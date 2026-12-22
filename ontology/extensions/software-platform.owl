@@ -220,4 +220,24 @@
 </owl:NamedIndividual>
 
 
+<owl:NamedIndividual rdf:about="#CoGuardCli">
+  <rdf:type rdf:resource="#Capability"/>
+  <rdfs:label xml:lang="en">CoGuard CLI</rdfs:label>
+  <rdfs:comment xml:lang="en">The developer page states the CoGuard CLI, installed from PyPI, as the way to scan a repository.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CoGuardGitHub">
+  <rdf:type rdf:resource="#Capability"/>
+  <rdfs:label xml:lang="en">CoGuard GitHub</rdfs:label>
+  <rdfs:comment xml:lang="en">The developer page states that CoGuard can be enabled in GitHub Workflows. The homepage lists GitHub under source control.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CoGuard">
+  <rdf:type rdf:resource="#SupportedOffering"/>
+  <rdfs:label xml:lang="en">CoGuard ISPM</rdfs:label>
+  <rdfs:comment xml:lang="en">The homepage says to use CoGuard to increase ISPM. No feature-drift individual is asserted until a crawled page states a difference from an SDG offering.</rdfs:comment>
+  <states rdf:resource="#CoGuardCli"/>
+  <states rdf:resource="#CoGuardGitHub"/>
+</owl:NamedIndividual>
+
 </rdf:RDF>

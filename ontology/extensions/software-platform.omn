@@ -172,6 +172,20 @@ Individual: sdg:ClouderaOzone
     Types: sdg:SupportedOffering
     Facts: sdg:realizes sdg:ApacheOzone, sdg:states sdg:OzoneMasterShape
 
+Individual: sdg:CoGuardCli
+    Annotations: rdfs:label "CoGuard CLI"@en
+    Annotations: rdfs:comment "The developer page states the CoGuard CLI, installed from PyPI, as the way to scan a repository."@en
+    Types: sdg:Capability
+Individual: sdg:CoGuardGitHub
+    Annotations: rdfs:label "CoGuard GitHub"@en
+    Annotations: rdfs:comment "The developer page states that CoGuard can be enabled in GitHub Workflows. The homepage lists GitHub under source control."@en
+    Types: sdg:Capability
+Individual: sdg:CoGuard
+    Annotations: rdfs:label "CoGuard ISPM"@en
+    Annotations: rdfs:comment "The homepage says to use CoGuard to increase ISPM. No feature-drift individual is asserted until a crawled page states a difference from an SDG offering."@en
+    Types: sdg:SupportedOffering
+    Facts: sdg:states sdg:CoGuardCli, sdg:states sdg:CoGuardGitHub
+
 Individual: sdg:ClouderaAWC
     Facts: sdg:offers sdg:DataWarehouseTrino, sdg:offers sdg:DataEngineeringSpark, sdg:offers sdg:MistralAISuite
 Individual: sdg:CDPBase
